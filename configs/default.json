@@ -1,0 +1,41 @@
+{
+  "graph_structure": {
+    "n_nodes": [30, 50, 20, 15, 25],
+    "max_suppliers": 3,
+    "single_source_prob": 0.3,
+    "dirichlet_alpha": 2.0,
+    "locality_km": 4000.0,
+    "lead_time_scale": 1.0
+  },
+  "simulation": {
+    "n_days": 365,
+    "n_events": 30,
+    "warmup": 20,
+    "ramp_days": 2,
+    "recovery_halflife": 5.0,
+    "spot_buy_frac": 0.2,
+    "replenish_rate": 0.5,
+    "background_rate": 0.002,
+    "attrib_threshold": 0.05
+  },
+  "observations_and_labels": {
+    "obs_noise": 0.05,
+    "missing_rate": 0.02,
+    "horizon": 7,
+    "disruption_threshold": 0.8,
+    "train_frac": 0.6,
+    "val_frac": 0.2
+  },
+  "news": {
+    "news_coverage": 0.85,
+    "mean_articles": 4.0,
+    "early_lead_max": 5,
+    "news_lag_max": 2,
+    "false_rumor_ratio": 0.5,
+    "noise_articles_per_week": 6.0
+  },
+  "meta": {
+    "start_date": "2024-01-01",
+    "seeds": [42, 43, 44]
+  }
+}

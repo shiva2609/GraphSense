@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "graphsense"
+version = "0.1.0"
+description = "Graph Neural Network and Large Language Model Framework for Smart Supply Chain Disruption Management"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26.4",
+    "pandas>=2.2.2",
+    "torch>=2.3.1",
+    "torch_geometric>=2.5.3",
+    "scikit-learn>=1.5.1",
+    "xgboost>=2.1.1",
+    "matplotlib>=3.9.2",
+    "networkx>=3.3",
+    "pytest>=8.3.2",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

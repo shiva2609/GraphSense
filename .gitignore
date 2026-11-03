@@ -1,0 +1,33 @@
+# Python environment & cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+*.egg-info/
+dist/
+build/
+
+# Testing & coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Operating system & IDEs
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Data and simulation outputs
+data/
+*.npz
+
+# Result artifacts (generated plots, model runs, reports)
+results/*
+!results/.gitkeep
+!results/figures/.gitkeep
+
