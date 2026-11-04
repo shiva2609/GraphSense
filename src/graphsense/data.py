@@ -348,3 +348,4 @@ def get_snapshot(data: Data, t: int) -> Data:
         num_nodes=data.num_nodes,
     )
     return snapshot
+

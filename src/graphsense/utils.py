@@ -40,3 +40,4 @@ def set_seed(seed: int = 42) -> None:
             torch.mps.manual_seed(seed)
     except ImportError:
         pass
+

@@ -122,7 +122,43 @@ Generated figures in `results/figures/`:
 
 ---
 
-## 6. Comprehensive Data Dictionary
+## 6. Non-GNN Baselines & Evaluation Harness (Week 2)
+
+Week 2 establishes standard tabular baselines and a reusable evaluation harness before training any GNN:
+
+### Feature Sets
+1. **`node_only` (64 features)**:
+   - 16 static facility attributes.
+   - 6 observable dynamic features at day $t$ (`inventory_days`, `utilization`, `on_time_delivery`, `lead_time_ratio`, `spot_price_index`, `news_risk_score`).
+   - Causal lags at $t-1, t-3, t-7$ (18 features, clamped to day 0 with zero future leakage).
+   - Rolling 7-day mean and std (12 features).
+   - 7-day change ($x_t - x_{t-7}$, 6 features).
+   - Missingness indicators at day $t$ (6 features).
+2. **`node_neighbour` (112 features)**:
+   - All 64 `node_only` features.
+   - Direct upstream supplier mean, max, and min (18 features).
+   - Dependency-weighted direct upstream supplier mean (6 features).
+   - Direct downstream customer mean, max, and min (18 features).
+   - 2-hop upstream supplier mean (6 features).
+
+### Models Evaluated
+- **Prevalence Baseline**: Predicts constant training class prevalence.
+- **Oracle Persistence**: Empirical benchmark predicting current disrupted status (reference only, uses simulator ground truth).
+- **Logistic Regression**: Class-balanced, standardized features, tuned $C$ and threshold on validation set.
+- **XGBoost**: `scale_pos_weight` from class ratio, early stopping on validation set, tuned hyperparameters and threshold on validation set.
+
+### Running the Baselines & Benchmark
+```bash
+python -m graphsense.run_baselines
+```
+Outputs:
+- `results/baselines.csv`: Machine-readable metrics aggregated across seeds 42, 43, 44.
+- `results/baselines.md`: Formatted publication markdown table with per-tier PR-AUC breakdown.
+- `results/figures/baseline_pr_curves.png`: Precision-Recall curves on test set for both targets.
+
+---
+
+## 7. Comprehensive Data Dictionary
 
 ### `nodes.csv` (Static Facility Attributes)
 - `node_id`: Unique integer identifier for each facility ($0 \dots N-1$).
@@ -257,3 +293,4 @@ Generated figures in `results/figures/`:
 - `lead_time_ratio`: Daily observed lead time divided by nominal contracted lead time ($\ge 0.5$).
 - `spot_price_index`: Daily exponential moving average of raw material spot market pricing.
 - `news_risk_score`: Daily trailing 7-day rolling score combining news volume, negative sentiment, and source reliability.
+
