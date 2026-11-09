@@ -323,10 +323,20 @@ def build_events(nodes, port_dep, args, rng):
 
 
 def build_own_shock(nodes, events, args, rng):
-    """own capacity loss [N, T] from events + minor background hiccups."""
+    """own capacity loss [N, T] from events + minor background hiccups.
+
+    Returns:
+        own_shock: [N, T] fractional capacity loss per node per day.
+        node_day_event: [N, T] int array; dominant event_id affecting each (node, day),
+            or -1 when dominated by background noise or no event. Used to tag
+            edge_attribution.csv rows with the initiating event_id.
+    """
     N, T = len(nodes), args.n_days
     res = nodes.resilience.values
     keep = np.ones((N, T))
+    # Track per-node-per-day the event contributing the largest shock magnitude
+    event_shock_max = np.zeros((N, T))          # max shock contribution seen so far
+    node_day_event = np.full((N, T), -1, dtype=np.int32)
     t = np.arange(T)
     for ev in events:
         t0, d = ev["start_day"], ev["duration_days"]
@@ -338,17 +348,22 @@ def build_own_shock(nodes, events, args, rng):
         prof[after] = np.exp(-np.log(2) * (t[after] - (t0 + d - 1)) / args.recovery_halflife)
         for i, wi in zip(ev["_idx"], ev["_w"]):
             shock = ev["severity"] * wi * (1 - .5 * res[i]) * prof
-            keep[i] *= (1 - np.clip(shock, 0, 1))
+            clipped = np.clip(shock, 0, 1)
+            keep[i] *= (1 - clipped)
+            # Tag days where this event dominates (largest shock so far)
+            dominates = clipped > event_shock_max[i]
+            event_shock_max[i, dominates] = clipped[dominates]
+            node_day_event[i, dominates] = int(ev["event_id"])
     hic = rng.random((N, T)) < args.background_rate
     for i, tt in zip(*np.where(hic)):
         keep[i, tt:tt + int(rng.integers(1, 4))] *= (1 - rng.uniform(.05, .3))
-    return 1 - keep
+    return 1 - keep, node_day_event
 
 
 # --------------------------------------------------------------------------- #
 # Propagation simulation
 # --------------------------------------------------------------------------- #
-def simulate(nodes, edges, own_shock, args):
+def simulate(nodes, edges, own_shock, node_day_event, args):
     N, T, E = len(nodes), args.n_days, len(edges)
     src, dst = edges.src.values, edges.dst.values
     w, lag = edges.dependency_weight.values, edges.lag_days.values
@@ -372,7 +387,11 @@ def simulate(nodes, edges, own_shock, args):
         inv_h[:, t], short_h[:, t] = inv, raw_short
         contrib = w * (1 - vals)
         for e in np.where(contrib > args.attrib_threshold)[0]:
-            edge_rows.append((t, int(e), float(contrib[e])))
+            # Attribute this propagation edge to the dominant event at the source node.
+            # We look back lag[e] days to find which event was driving the source's output.
+            src_t = max(0, t - int(lag[e]))
+            eid = int(node_day_event[src[e], src_t])
+            edge_rows.append((t, int(e), float(contrib[e]), eid))
     return out_fill, inv_h, short_h, edge_rows
 
 
@@ -459,8 +478,8 @@ def main():
     nodes["criticality"] = np.round(crit / max(crit.max(), 1e-9), 4)
 
     events = build_events(nodes, port_dep, args, rng)
-    own_shock = build_own_shock(nodes, events, args, rng)
-    out_fill, inv_h, short_h, edge_rows = simulate(nodes, edges, own_shock, args)
+    own_shock, node_day_event = build_own_shock(nodes, events, args, rng)
+    out_fill, inv_h, short_h, edge_rows = simulate(nodes, edges, own_shock, node_day_event, args)
 
     news = build_news(events, nodes, args, rng)
     news_risk = news_risk_matrix(news, nodes, T).T          # [N, T]
@@ -519,7 +538,7 @@ def main():
     edge_names = ["distance_norm", "lead_time_norm", "dependency_weight", "is_single_source",
                   "mode_road", "mode_rail", "mode_sea", "mode_air"]
     edge_gt = np.zeros((T, E), dtype=np.float32)
-    for t, e, c in edge_rows:
+    for t, e, c, _eid in edge_rows:
         edge_gt[t, e] = c
 
     # ---- write files -----------------------------------------------------
@@ -529,7 +548,7 @@ def main():
                  ).to_csv(f"{args.out_dir}/events.csv", index=False)
     news.to_csv(f"{args.out_dir}/news.csv", index=False)
 
-    ea = pd.DataFrame(edge_rows, columns=["day", "edge_id", "contribution"])
+    ea = pd.DataFrame(edge_rows, columns=["day", "edge_id", "contribution", "event_id"])
     ea["dst_node"] = edges.dst.values[ea.edge_id]
     ea["dst_disrupted"] = dis_now[ea.dst_node, ea.day].astype(int) if len(ea) else []
     ea.round(4).to_csv(f"{args.out_dir}/edge_attribution.csv", index=False)
