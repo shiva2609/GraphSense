@@ -1,0 +1,60 @@
+{"pack_id": "s42_n43_d962", "onset": 0, "cause": "none", "true_edge_ids": [], "true_direct_suppliers": [], "true_news_ids": []}
+{"pack_id": "s42_n135_d963", "onset": 0, "cause": "none", "true_edge_ids": [], "true_direct_suppliers": [], "true_news_ids": []}
+{"pack_id": "s42_n131_d970", "onset": 1, "cause": "both", "true_edge_ids": [228, 173, 174], "true_direct_suppliers": ["DC_004"], "true_news_ids": []}
+{"pack_id": "s42_n46_d1039", "onset": 0, "cause": "none", "true_edge_ids": [], "true_direct_suppliers": [], "true_news_ids": []}
+{"pack_id": "s42_n112_d1077", "onset": 1, "cause": "both", "true_edge_ids": [189, 141, 143, 190, 107, 108, 109, 166], "true_direct_suppliers": ["MF_003", "MF_020"], "true_news_ids": []}
+{"pack_id": "s42_n106_d1036", "onset": 0, "cause": "none", "true_edge_ids": [], "true_direct_suppliers": [], "true_news_ids": []}
+{"pack_id": "s42_n111_d1041", "onset": 0, "cause": "none", "true_edge_ids": [], "true_direct_suppliers": [], "true_news_ids": []}
+{"pack_id": "s42_n117_d1026", "onset": 1, "cause": "propagated", "true_edge_ids": [201, 187, 194], "true_direct_suppliers": ["DC_011"], "true_news_ids": []}
+{"pack_id": "s42_n120_d920", "onset": 0, "cause": "none", "true_edge_ids": [], "true_direct_suppliers": [], "true_news_ids": [1310]}
+{"pack_id": "s42_n118_d966", "onset": 0, "cause": "none", "true_edge_ids": [], "true_direct_suppliers": [], "true_news_ids": []}
+{"pack_id": "s42_n81_d1017", "onset": 0, "cause": "none", "true_edge_ids": [], "true_direct_suppliers": [], "true_news_ids": []}
+{"pack_id": "s42_n93_d898", "onset": 0, "cause": "none", "true_edge_ids": [], "true_direct_suppliers": [], "true_news_ids": [1272]}
+{"pack_id": "s43_n55_d1037", "onset": 0, "cause": "none", "true_edge_ids": [], "true_direct_suppliers": [], "true_news_ids": []}
+{"pack_id": "s43_n51_d898", "onset": 0, "cause": "none", "true_edge_ids": [], "true_direct_suppliers": [], "true_news_ids": []}
+{"pack_id": "s43_n76_d995", "onset": 0, "cause": "none", "true_edge_ids": [], "true_direct_suppliers": [], "true_news_ids": []}
+{"pack_id": "s43_n58_d993", "onset": 0, "cause": "none", "true_edge_ids": [], "true_direct_suppliers": [], "true_news_ids": []}
+{"pack_id": "s43_n106_d939", "onset": 0, "cause": "none", "true_edge_ids": [], "true_direct_suppliers": [], "true_news_ids": []}
+{"pack_id": "s43_n87_d961", "onset": 0, "cause": "none", "true_edge_ids": [], "true_direct_suppliers": [], "true_news_ids": []}
+{"pack_id": "s43_n117_d915", "onset": 0, "cause": "none", "true_edge_ids": [], "true_direct_suppliers": [], "true_news_ids": []}
+{"pack_id": "s43_n113_d1070", "onset": 0, "cause": "none", "true_edge_ids": [], "true_direct_suppliers": [], "true_news_ids": []}
+{"pack_id": "s43_n61_d1042", "onset": 0, "cause": "none", "true_edge_ids": [], "true_direct_suppliers": [], "true_news_ids": []}
+{"pack_id": "s43_n97_d978", "onset": 0, "cause": "none", "true_edge_ids": [], "true_direct_suppliers": [], "true_news_ids": []}
+{"pack_id": "s43_n107_d983", "onset": 0, "cause": "none", "true_edge_ids": [], "true_direct_suppliers": [], "true_news_ids": []}
+{"pack_id": "s43_n80_d1002", "onset": 0, "cause": "none", "true_edge_ids": [], "true_direct_suppliers": [], "true_news_ids": [1404, 1411]}
+{"pack_id": "s44_n71_d993", "onset": 0, "cause": "none", "true_edge_ids": [], "true_direct_suppliers": [], "true_news_ids": []}
+{"pack_id": "s44_n74_d979", "onset": 0, "cause": "none", "true_edge_ids": [], "true_direct_suppliers": [], "true_news_ids": []}
+{"pack_id": "s44_n106_d1023", "onset": 0, "cause": "none", "true_edge_ids": [], "true_direct_suppliers": [], "true_news_ids": []}
+{"pack_id": "s44_n104_d1072", "onset": 1, "cause": "both", "true_edge_ids": [172, 113, 114, 173, 131, 171, 130, 129, 128], "true_direct_suppliers": ["MF_007", "MF_015", "MF_016"], "true_news_ids": []}
+{"pack_id": "s44_n132_d1058", "onset": 0, "cause": "none", "true_edge_ids": [], "true_direct_suppliers": [], "true_news_ids": []}
+{"pack_id": "s44_n43_d917", "onset": 0, "cause": "none", "true_edge_ids": [], "true_direct_suppliers": [], "true_news_ids": [1272]}
+{"pack_id": "s44_n98_d984", "onset": 1, "cause": "propagated", "true_edge_ids": [136, 43, 44, 158, 89, 90, 91, 141, 7, 145, 25], "true_direct_suppliers": ["CS_004", "CS_012", "CS_024", "CS_046"], "true_news_ids": [1345]}
+{"pack_id": "s44_n93_d916", "onset": 0, "cause": "none", "true_edge_ids": [], "true_direct_suppliers": [], "true_news_ids": []}
+{"pack_id": "s44_n131_d1038", "onset": 0, "cause": "none", "true_edge_ids": [], "true_direct_suppliers": [], "true_news_ids": []}
+{"pack_id": "s44_n121_d976", "onset": 1, "cause": "both", "true_edge_ids": [216, 176, 177, 215, 163, 162], "true_direct_suppliers": ["DC_001", "DC_007"], "true_news_ids": []}
+{"pack_id": "s44_n136_d957", "onset": 1, "cause": "propagated", "true_edge_ids": [245, 184], "true_direct_suppliers": ["DC_010"], "true_news_ids": []}
+{"pack_id": "s44_n138_d890", "onset": 0, "cause": "none", "true_edge_ids": [], "true_direct_suppliers": [], "true_news_ids": []}
+{"pack_id": "s45_n107_d937", "onset": 0, "cause": "none", "true_edge_ids": [], "true_direct_suppliers": [], "true_news_ids": [1312]}
+{"pack_id": "s45_n122_d1042", "onset": 1, "cause": "propagated", "true_edge_ids": [220, 177, 176, 202], "true_direct_suppliers": ["DC_004"], "true_news_ids": [1473]}
+{"pack_id": "s45_n38_d904", "onset": 0, "cause": "none", "true_edge_ids": [], "true_direct_suppliers": [], "true_news_ids": []}
+{"pack_id": "s45_n91_d1001", "onset": 0, "cause": "none", "true_edge_ids": [], "true_direct_suppliers": [], "true_news_ids": []}
+{"pack_id": "s45_n84_d901", "onset": 0, "cause": "none", "true_edge_ids": [], "true_direct_suppliers": [], "true_news_ids": []}
+{"pack_id": "s45_n62_d949", "onset": 0, "cause": "none", "true_edge_ids": [], "true_direct_suppliers": [], "true_news_ids": []}
+{"pack_id": "s45_n52_d1087", "onset": 0, "cause": "none", "true_edge_ids": [], "true_direct_suppliers": [], "true_news_ids": []}
+{"pack_id": "s45_n110_d1014", "onset": 1, "cause": "propagated", "true_edge_ids": [192, 122, 194, 133, 134, 164, 193, 125], "true_direct_suppliers": ["MF_008", "MF_010", "MF_014"], "true_news_ids": []}
+{"pack_id": "s45_n123_d909", "onset": 0, "cause": "none", "true_edge_ids": [], "true_direct_suppliers": [], "true_news_ids": [1254]}
+{"pack_id": "s45_n49_d889", "onset": 0, "cause": "none", "true_edge_ids": [], "true_direct_suppliers": [], "true_news_ids": []}
+{"pack_id": "s45_n120_d992", "onset": 0, "cause": "none", "true_edge_ids": [], "true_direct_suppliers": [], "true_news_ids": [1398]}
+{"pack_id": "s45_n43_d892", "onset": 0, "cause": "none", "true_edge_ids": [], "true_direct_suppliers": [], "true_news_ids": []}
+{"pack_id": "s46_n111_d930", "onset": 0, "cause": "none", "true_edge_ids": [], "true_direct_suppliers": [], "true_news_ids": []}
+{"pack_id": "s46_n97_d1031", "onset": 0, "cause": "none", "true_edge_ids": [], "true_direct_suppliers": [], "true_news_ids": []}
+{"pack_id": "s46_n119_d989", "onset": 1, "cause": "propagated", "true_edge_ids": [206, 207, 176, 197], "true_direct_suppliers": ["DC_007", "DC_008"], "true_news_ids": [1381]}
+{"pack_id": "s46_n136_d1087", "onset": 1, "cause": "propagated", "true_edge_ids": [241, 190, 242, 181], "true_direct_suppliers": ["DC_011", "DC_015"], "true_news_ids": []}
+{"pack_id": "s46_n135_d1045", "onset": 0, "cause": "none", "true_edge_ids": [], "true_direct_suppliers": [], "true_news_ids": []}
+{"pack_id": "s46_n83_d1005", "onset": 0, "cause": "none", "true_edge_ids": [], "true_direct_suppliers": [], "true_news_ids": []}
+{"pack_id": "s46_n132_d904", "onset": 0, "cause": "none", "true_edge_ids": [], "true_direct_suppliers": [], "true_news_ids": []}
+{"pack_id": "s46_n116_d899", "onset": 1, "cause": "propagated", "true_edge_ids": [201, 173], "true_direct_suppliers": ["DC_005"], "true_news_ids": []}
+{"pack_id": "s46_n138_d899", "onset": 1, "cause": "propagated", "true_edge_ids": [245, 168, 169, 196, 247, 172, 171], "true_direct_suppliers": ["DC_003", "DC_004"], "true_news_ids": []}
+{"pack_id": "s46_n101_d1018", "onset": 0, "cause": "none", "true_edge_ids": [], "true_direct_suppliers": [], "true_news_ids": []}
+{"pack_id": "s46_n122_d891", "onset": 0, "cause": "none", "true_edge_ids": [], "true_direct_suppliers": [], "true_news_ids": []}
+{"pack_id": "s46_n34_d1014", "onset": 1, "cause": "propagated", "true_edge_ids": [7], "true_direct_suppliers": ["RM_009"], "true_news_ids": []}
