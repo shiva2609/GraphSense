@@ -10,7 +10,7 @@ Weeks 6–8 of the original plan now have working code and results, so this cove
 
 | Task | Deliverable |
 |---|---|
-| Commit in reviewable pieces and push to a private remote | Clean `git status` |
+| Push branch `weeks-3-to-8` to a private remote and merge it | Remote matches the laptop |
 | Generate seeds 47–56 (v2, 1,095 days, 150 events) | `data_large_v2/seed_47` to `seed_56` |
 | Write down the claims and tests first, then run XGBoost, MLP, GCN and GATv2 once with frozen settings | `results/confirm_*` |
 | Recompute the Week 3 intervals with the stratified method | `results/week3_stats_corrected.csv` |
@@ -63,8 +63,7 @@ You are working in the GraphSense repo. Read STATUS.md and PLAN_REMAINING.md fir
 
 Goal: confirm the headline claims on unseen seeds. Do not change any model setting.
 
-1. Show me a commit plan for the uncommitted work, split into reviewable commits. Wait for my OK
-   before committing. Do not push until I give you a remote.
+1. Check that branch weeks-3-to-8 is pushed and merged. If not, stop and tell me.
 2. Write CONFIRM_PLAN.md before generating any data. List the claims, the metric (test PR-AUC,
    y_onset_next_7d, healthy node-days), the paired tests (Wilcoxon over 10 seeds with Holm
    correction, stratified 14-day block bootstrap) and what counts as confirmed. Claims:

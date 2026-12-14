@@ -1,6 +1,6 @@
 # GraphSense status
 
-14 December 2026. Branch `main`, last commit `b6671c3` (9 November 2026). **Everything after Week 2 is uncommitted and there is no git remote, so this laptop holds the only copy.**
+14 December 2026. Work after Week 2 is committed on branch `weeks-3-to-8`. **No git remote was set when this was written, so check that the branch has been pushed.**
 
 ## Summary
 
@@ -109,7 +109,7 @@ Already-disrupted target, small v1, 3 seeds: XGBoost 0.901 ± 0.066 (own feature
 
 ## Risks
 
-1. **No backup.** Commit and push before anything else.
+1. **No backup until the branch is pushed.**
 2. **The test data has been used repeatedly** in Weeks 3–8, and the corrections were made after seeing Week 5 test results. Confirm the main claims on new seeds.
 3. **Synthetic only.** News has 28 distinct wordings. Nothing shows this transfers to real data.
 4. **The simulator leaks current state.** On-time delivery, utilisation and spot price nearly reveal an ongoing disruption. Use the onset target for claims.
