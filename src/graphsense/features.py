@@ -179,14 +179,17 @@ def build_all_day_features(
         dep_w_idx = edge_feats.index("dependency_weight") if "dependency_weight" in edge_feats else 2
         dep_w = data.edge_attr[:, dep_w_idx].cpu().numpy()
 
+        # Edge direction: src=supplier -> dst=customer
+        # A_in[buyer, supplier] = 1  (upstream adjacency: who supplies to me)
+        # A_out[supplier, customer] = 1  (downstream adjacency: who I supply to)
         A_in = np.zeros((n_dim, n_dim), dtype=np.float32)
-        A_in[dst, src] = 1.0
+        A_in[dst, src] = 1.0  # dst is buyer, src is supplier
 
         W_in = np.zeros((n_dim, n_dim), dtype=np.float32)
         W_in[dst, src] = dep_w
 
         A_out = np.zeros((n_dim, n_dim), dtype=np.float32)
-        A_out[src, dst] = 1.0
+        A_out[src, dst] = 1.0  # src is supplier, dst is customer
 
         A_2hop = ((A_in @ A_in) > 0).astype(np.float32)
 
@@ -245,6 +248,128 @@ def build_all_day_features(
     return all_features, feature_names
 
 
+def get_feature_names_v2(meta: Dict[str, Any]) -> List[str]:
+    """Return feature names for node_neighbour_v2 set (112 + 54 = 166 features).
+
+    Extends node_neighbour (112) with:
+    - Lagged upstream mean at t-1, t-3, t-7 (3 * 6 = 18 features)
+    - Delta upstream mean (upstream_mean(t) - upstream_mean(t-7)) (6 features)
+    - Lagged downstream mean at t-1, t-3, t-7 (3 * 6 = 18 features)
+    - Delta downstream mean (downstream_mean(t) - downstream_mean(t-7)) (6 features)
+    - Lead-time-aligned upstream (per-edge lag using edge lead time) (6 features)
+    Total: 112 + 18 + 6 + 18 + 6 + 6 = 166
+    """
+    base = get_feature_names(meta, include_neighbours=True)  # 112
+    dyn_names = meta.get(
+        "dyn_features",
+        ["inventory_days", "utilization", "on_time_delivery", "lead_time_ratio",
+         "spot_price_index", "news_risk_score"],
+    )
+    extras: List[str] = []
+    for lag in [1, 3, 7]:
+        extras.extend([f"{f}_upstream_mean_lag{lag}" for f in dyn_names])
+    extras.extend([f"{f}_upstream_mean_delta7" for f in dyn_names])
+    for lag in [1, 3, 7]:
+        extras.extend([f"{f}_downstream_mean_lag{lag}" for f in dyn_names])
+    extras.extend([f"{f}_downstream_mean_delta7" for f in dyn_names])
+    extras.extend([f"{f}_upstream_lead_aligned" for f in dyn_names])
+    return base + extras
+
+
+def _extend_v2_neighbour_features(
+    data: "Data",
+    all_features: np.ndarray,
+    feature_names: List[str],
+) -> Tuple[np.ndarray, List[str]]:
+    """Extend node_neighbour [T, N, 112] features with v2 lagged/delta/lead-time aggregates.
+
+    Adds:
+    - Lagged upstream mean at t-1, t-3, t-7 (18 features)
+    - Delta upstream mean (6 features): upstream_mean(t) - upstream_mean(t-7)
+    - Lagged downstream mean at t-1, t-3, t-7 (18 features)
+    - Delta downstream mean (6 features): downstream_mean(t) - downstream_mean(t-7)
+    - Lead-time-aligned upstream (6 features): each supplier's features taken at
+      t - round(edge_lead_time), aggregated by dependency_weight.
+
+    All are strictly causal (use days <= t only).
+
+    Args:
+        data: PyG Data object (needs edge_index, edge_attr, x_dyn).
+        all_features: Array [T, N, 112] from build_all_day_features(include_neighbours=True).
+        feature_names: 112 feature names.
+
+    Returns:
+        (all_features_extended [T, N, 166], feature_names_extended [166])
+    """
+    t_dim, n_dim, f_dim = data.x_dyn.shape
+    x_dyn = data.x_dyn.cpu().numpy()  # [T, N, F_dyn]
+
+    # Build upstream & downstream adjacency [N, N]
+    src = data.edge_index[0].cpu().numpy()
+    dst = data.edge_index[1].cpu().numpy()
+    edge_feats = data.meta.get("edge_features", [])
+    dep_w_idx = edge_feats.index("dependency_weight") if "dependency_weight" in edge_feats else 2
+    lt_idx = edge_feats.index("lead_time_norm") if "lead_time_norm" in edge_feats else 1
+    dep_w = data.edge_attr[:, dep_w_idx].cpu().numpy()
+    lead_time_norm = data.edge_attr[:, lt_idx].cpu().numpy()
+    # lead_time_norm = lead_time_days / 30 in generator; recover actual lead time
+    lead_time_days = np.round(lead_time_norm * 30).astype(int)
+
+    # Unweighted upstream A_in[buyer, supplier] and downstream A_out[supplier, customer]
+    A_in = np.zeros((n_dim, n_dim), dtype=np.float32)
+    A_in[dst, src] = 1.0
+    in_degrees = A_in.sum(axis=1)
+    in_degrees_safe = np.maximum(in_degrees, 1.0)[:, None]
+
+    A_out = np.zeros((n_dim, n_dim), dtype=np.float32)
+    A_out[src, dst] = 1.0
+    out_degrees = A_out.sum(axis=1)
+    out_degrees_safe = np.maximum(out_degrees, 1.0)[:, None]
+
+    # Precompute upstream & downstream mean for all days [T, N, F_dyn]
+    upstream_mean_all = np.zeros((t_dim, n_dim, f_dim), dtype=np.float32)
+    downstream_mean_all = np.zeros((t_dim, n_dim, f_dim), dtype=np.float32)
+    for t in range(t_dim):
+        xf = x_dyn[t]  # [N, F_dyn]
+        upstream_mean_all[t] = np.where(in_degrees[:, None] > 0, (A_in @ xf) / in_degrees_safe, 0.0)
+        downstream_mean_all[t] = np.where(out_degrees[:, None] > 0, (A_out @ xf) / out_degrees_safe, 0.0)
+
+    # Build per-edge lead-time-aligned aggregates [T, N, F_dyn]
+    # For each edge (src=supplier, dst=buyer), at day t use x_dyn[max(0, t - lt), src]
+    # aggregated by dep_w
+    lead_aligned_all = np.zeros((t_dim, n_dim, f_dim), dtype=np.float32)
+    lead_aligned_denom = np.zeros(n_dim, dtype=np.float32)
+    np.add.at(lead_aligned_denom, dst, dep_w)
+    t_grid = np.arange(t_dim)[:, None]  # [T, 1]
+    t_lags = np.maximum(0, t_grid - lead_time_days[None, :])  # [T, E]
+    edge_vals = x_dyn[t_lags, src[None, :], :] * dep_w[None, :, None]  # [T, E, F_dyn]
+    for e_idx in range(len(src)):
+        lead_aligned_all[:, dst[e_idx], :] += edge_vals[:, e_idx, :]
+    denom = np.where(lead_aligned_denom > 0, lead_aligned_denom, 1.0)
+    lead_aligned_all = np.where(lead_aligned_denom[None, :, None] > 0, lead_aligned_all / denom[None, :, None], 0.0)
+
+    # Assemble extended features [T, N, 54 extra]
+    extra_parts: List[np.ndarray] = []
+    for agg_all in (upstream_mean_all, downstream_mean_all):
+        for lag in [1, 3, 7]:
+            lagged = np.zeros_like(agg_all)
+            for t in range(t_dim):
+                lagged[t] = agg_all[max(0, t - lag)]
+            extra_parts.append(lagged)
+        delta7 = np.zeros_like(agg_all)
+        for t in range(t_dim):
+            delta7[t] = agg_all[t] - agg_all[max(0, t - 7)]
+        extra_parts.append(delta7)
+
+    extra_parts.append(lead_aligned_all)
+
+    extra = np.concatenate(extra_parts, axis=-1)  # [T, N, 54]
+    all_features_ext = np.concatenate([all_features, extra], axis=-1)  # [T, N, 166]
+
+    new_names = get_feature_names_v2(data.meta)
+    return all_features_ext, new_names
+
+
 def build_tabular_splits(
     data: Data,
     feature_set: str = "node_only",
@@ -253,17 +378,22 @@ def build_tabular_splits(
 
     Args:
         data: GraphSense PyG Data object.
-        feature_set: Either 'node_only' (64 features) or 'node_neighbour' (112 features).
+        feature_set: 'node_only' (64), 'node_neighbour' (112), or
+                     'node_neighbour_v2' (142 = 112 + lagged/delta/lead-time features).
 
     Returns:
         Dictionary containing X and y matrices for train, val, and test splits,
         along with auxiliary evaluation metadata (disrupted_now, echelons, etc.).
     """
-    if feature_set not in ("node_only", "node_neighbour"):
-        raise ValueError(f"Unknown feature_set '{feature_set}'. Must be 'node_only' or 'node_neighbour'.")
+    if feature_set not in ("node_only", "node_neighbour", "node_neighbour_v2"):
+        raise ValueError(f"Unknown feature_set '{feature_set}'. Must be 'node_only', 'node_neighbour', or 'node_neighbour_v2'.")
 
-    include_neighbours = (feature_set == "node_neighbour")
+    include_neighbours = feature_set in ("node_neighbour", "node_neighbour_v2")
     all_features, feature_names = build_all_day_features(data, include_neighbours=include_neighbours)
+
+    # For node_neighbour_v2: extend with lagged/delta/lead-time neighbour features
+    if feature_set == "node_neighbour_v2":
+        all_features, feature_names = _extend_v2_neighbour_features(data, all_features, feature_names)
 
     day_indices = data.day_indices
     tr_days = day_indices["train"]

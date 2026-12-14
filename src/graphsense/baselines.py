@@ -85,8 +85,9 @@ class LogisticRegressionBaseline:
         if c_candidates is None:
             c_candidates = [0.01, 0.1, 1.0, 10.0]
 
-        # Fit scaler on train only to prevent leakage
-        X_tr_scaled = self.scaler.fit_transform(X_train)
+        # Fit scaler strictly on train split only (no val leakage)
+        self.scaler.fit(X_train)
+        X_tr_scaled = self.scaler.transform(X_train)
         X_va_scaled = self.scaler.transform(X_val)
 
         best_val_score = -1.0
