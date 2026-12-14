@@ -1,0 +1,259 @@
+text,event_type,phase,p_type,p_phase,method,dataset
+Acme Ltd in the country reports quarterly results in line with expectations. The development is not expected to materially affect supply flows involving Acme Ltd (the country).,none,noise,none,noise,rules,templates
+Acme Ltd announces routine maintenance schedule in the country. The development is not expected to materially affect supply flows involving Acme Ltd (the country).,none,noise,none,noise,rules,templates
+"Industry outlook for the country remains stable, analysts say. The development is not expected to materially affect supply flows involving Acme Ltd (the country).",none,noise,none,noise,rules,templates
+Rumours of a looming strike at Acme Ltd in the country. The claim could not be independently verified and no official statement has been issued by Acme Ltd (the country).,labor_strike,rumor,labor_strike,rumor,rules,templates
+Speculation about sanctions affecting Acme Ltd in the country. The claim could not be independently verified and no official statement has been issued by Acme Ltd (the country).,geopolitical,rumor,geopolitical,rumor,rules,templates
+Acme Ltd signs new partnership agreement in the country. The development is not expected to materially affect supply flows involving Acme Ltd (the country).,none,noise,none,noise,rules,templates
+Severe port congestion in the country delays shipments from Acme Ltd. Acme Ltd (the country) reports reduced output. Downstream customers may face shortages and longer lead times.,port_congestion,onset,port_congestion,onset,rules,templates
+Credit agencies downgrade Acme Ltd in the country; liquidity concerns grow. Early indications suggest possible supply delays involving Acme Ltd (the country) in the coming days.,supplier_bankruptcy,warning,supplier_bankruptcy,warning,rules,templates
+Acme Ltd in the country files for insolvency; deliveries suspended. Acme Ltd (the country) reports reduced output. Downstream customers may face shortages and longer lead times.,supplier_bankruptcy,onset,supplier_bankruptcy,onset,rules,templates
+Authorities warn of severe weather approaching the country; Acme Ltd on alert. Early indications suggest possible supply delays involving Acme Ltd (the country) in the coming days.,natural_disaster,warning,natural_disaster,warning,rules,templates
+Union at Acme Ltd in the country threatens strike action. Early indications suggest possible supply delays involving Acme Ltd (the country) in the coming days.,labor_strike,warning,labor_strike,warning,rules,templates
+Severe storm and flooding disrupt operations near Acme Ltd in the country. Acme Ltd (the country) reports reduced output. Downstream customers may face shortages and longer lead times.,natural_disaster,onset,natural_disaster,onset,rules,templates
+New trade restrictions under discussion in the country; Acme Ltd exposed. Early indications suggest possible supply delays involving Acme Ltd (the country) in the coming days.,geopolitical,warning,geopolitical,warning,rules,templates
+"Port congestion near Acme Ltd in the country eases as backlog clears. Operations at Acme Ltd (the country) are gradually returning to normal, although backlogs are expected to persist.",port_congestion,recovery,port_congestion,recovery,rules,templates
+Workers at Acme Ltd in the country walk out; production halted. Acme Ltd (the country) reports reduced output. Downstream customers may face shortages and longer lead times.,labor_strike,onset,labor_strike,onset,rules,templates
+Export curbs in the country hit suppliers including Acme Ltd. Acme Ltd (the country) reports reduced output. Downstream customers may face shortages and longer lead times.,geopolitical,onset,geopolitical,onset,rules,templates
+"Strike at Acme Ltd in the country ends; output ramping back up. Operations at Acme Ltd (the country) are gradually returning to normal, although backlogs are expected to persist.",labor_strike,recovery,labor_strike,recovery,rules,templates
+"Acme Ltd in the country begins restoring operations after the disaster. Operations at Acme Ltd (the country) are gradually returning to normal, although backlogs are expected to persist.",natural_disaster,recovery,natural_disaster,recovery,rules,templates
+Reports of financial trouble at Acme Ltd in the country. The claim could not be independently verified and no official statement has been issued by Acme Ltd (the country).,supplier_bankruptcy,rumor,supplier_bankruptcy,rumor,rules,templates
+Cyberattack takes systems offline at Acme Ltd in the country. Acme Ltd (the country) reports reduced output. Downstream customers may face shortages and longer lead times.,cyberattack,onset,cyberattack,onset,rules,templates
+Unconfirmed reports of storm damage near Acme Ltd in the country. The claim could not be independently verified and no official statement has been issued by Acme Ltd (the country).,natural_disaster,rumor,natural_disaster,rumor,rules,templates
+"Trade restrictions in the country partly lifted; Acme Ltd resumes shipments. Operations at Acme Ltd (the country) are gradually returning to normal, although backlogs are expected to persist.",geopolitical,recovery,geopolitical,recovery,rules,templates
+"Acme Ltd restores systems after cyber incident. Operations at Acme Ltd (the country) are gradually returning to normal, although backlogs are expected to persist.",cyberattack,recovery,cyberattack,recovery,rules,templates
+Researchers flag threat campaign targeting firms like Acme Ltd. Early indications suggest possible supply delays involving Acme Ltd (the country) in the coming days.,cyberattack,warning,cyberattack,warning,rules,templates
+Unconfirmed reports of a data breach at Acme Ltd in the country. The claim could not be independently verified and no official statement has been issued by Acme Ltd (the country).,cyberattack,rumor,cyberattack,rumor,rules,templates
+Unverified reports of port delays affecting Acme Ltd in the country. The claim could not be independently verified and no official statement has been issued by Acme Ltd (the country).,port_congestion,rumor,port_congestion,rumor,rules,templates
+"Customers of Acme Ltd in the country secure alternate supply after insolvency. Operations at Acme Ltd (the country) are gradually returning to normal, although backlogs are expected to persist.",supplier_bankruptcy,recovery,supplier_bankruptcy,recovery,rules,templates
+Port backlogs building in the country; carriers warn of delays for Acme Ltd. Early indications suggest possible supply delays involving Acme Ltd (the country) in the coming days.,port_congestion,warning,port_congestion,warning,rules,templates
+Forecasters expect a cyclone to make landfall close to Acme Ltd in the country by the weekend,natural_disaster,warning,none,noise,rules,paraphrases
+Acme Ltd sandbags its the country plant as river levels climb,natural_disaster,warning,none,noise,rules,paraphrases
+Earthquake shuts the Acme Ltd site in the country; staff evacuated and lines idle,natural_disaster,onset,none,noise,rules,paraphrases
+"Wildfire reaches Acme Ltd's warehouse in the country, forcing an immediate closure",natural_disaster,onset,none,noise,rules,paraphrases
+"Power is back at Acme Ltd in the country a fortnight after the typhoon, and the first trucks have left",natural_disaster,recovery,none,noise,rules,paraphrases
+Acme Ltd reopens its quake-hit the country factory at half capacity,natural_disaster,recovery,none,noise,rules,paraphrases
+Social media posts claim a landslide hit Acme Ltd in the country; officials have not commented,natural_disaster,rumor,none,noise,rules,paraphrases
+"Residents say water may have entered Acme Ltd's the country facility, but nobody has confirmed it",natural_disaster,rumor,none,noise,rules,paraphrases
+"Vessel queues are lengthening off the country, and Acme Ltd has been told to expect slower sailings",port_congestion,warning,none,noise,rules,paraphrases
+Terminal operators in the country caution exporters such as Acme Ltd that berths will be scarce next week,port_congestion,warning,none,noise,rules,paraphrases
+Containers from Acme Ltd are stuck at the docks in the country as ships wait twelve days to unload,port_congestion,onset,none,noise,rules,paraphrases
+Gridlock at the country's main harbour leaves Acme Ltd's cargo stranded,port_congestion,onset,none,noise,rules,paraphrases
+"Waiting times at the country's harbour fall back to two days, freeing Acme Ltd's containers",port_congestion,recovery,none,noise,rules,paraphrases
+"Ships are berthing on schedule again in the country, says Acme Ltd",port_congestion,recovery,none,noise,rules,paraphrases
+"A freight forum suggests Acme Ltd's boxes are stuck at the the country quayside, though the terminal has not said so",port_congestion,rumor,none,noise,rules,paraphrases
+Word among hauliers is that the country's docks are jammed for Acme Ltd; this has not been checked,port_congestion,rumor,none,noise,rules,paraphrases
+Staff at Acme Ltd in the country vote on stopping work after pay talks collapse,labor_strike,warning,none,noise,rules,paraphrases
+Acme Ltd employees in the country give seven days' notice of industrial action,labor_strike,warning,none,noise,rules,paraphrases
+Picket lines go up at Acme Ltd in the country and no goods are leaving the gates,labor_strike,onset,none,noise,rules,paraphrases
+Assembly stops at Acme Ltd in the country as employees down tools over wages,labor_strike,onset,none,noise,rules,paraphrases
+"Acme Ltd and its employees in the country sign a pay deal, and shifts resume on Monday",labor_strike,recovery,none,noise,rules,paraphrases
+Employees return to Acme Ltd's the country plant after a three-week stoppage,labor_strike,recovery,none,noise,rules,paraphrases
+An anonymous post says Acme Ltd's the country workforce may down tools; the union declined to comment,labor_strike,rumor,labor_strike,onset,rules,paraphrases
+Talk of a walkout is circulating at Acme Ltd in the country without any official word,labor_strike,rumor,none,noise,rules,paraphrases
+Ministers in the country weigh new tariffs that would catch Acme Ltd's products,geopolitical,warning,none,noise,rules,paraphrases
+"the country drafts licensing rules for overseas sales, leaving Acme Ltd at risk",geopolitical,warning,none,noise,rules,paraphrases
+the country bans overseas sales of key components with immediate effect; Acme Ltd cannot ship,geopolitical,onset,none,noise,rules,paraphrases
+Border closure in the country halts Acme Ltd's cross-border deliveries,geopolitical,onset,none,noise,rules,paraphrases
+the country drops its export ban and Acme Ltd restarts overseas deliveries,geopolitical,recovery,none,noise,rules,paraphrases
+"Customs checks return to normal in the country after the embargo ends, Acme Ltd says",geopolitical,recovery,none,noise,rules,paraphrases
+Unnamed diplomats hint that the country could blacklist Acme Ltd; the ministry would not comment,geopolitical,rumor,none,noise,rules,paraphrases
+"A blog alleges Acme Ltd will be caught in a the country embargo, citing no source",geopolitical,rumor,none,noise,rules,paraphrases
+Security agency tells manufacturers such as Acme Ltd to patch a flaw that hackers are probing,cyberattack,warning,none,noise,rules,paraphrases
+Phishing wave aimed at the country industry puts Acme Ltd on guard,cyberattack,warning,none,noise,rules,paraphrases
+Ransomware locks Acme Ltd's order system in the country; shipments are on hold,cyberattack,onset,none,noise,rules,paraphrases
+Hackers knock out Acme Ltd's the country network and production has stopped,cyberattack,onset,none,noise,rules,paraphrases
+Acme Ltd's the country servers are running again a week after the ransomware hit,cyberattack,recovery,none,noise,rules,paraphrases
+Acme Ltd brings its ordering platform back online following last week's hack,cyberattack,recovery,none,noise,rules,paraphrases
+A hacker forum boasts of stealing Acme Ltd's files in the country; the firm has not responded,cyberattack,rumor,none,noise,rules,paraphrases
+"Posts allege Acme Ltd's the country network was hacked, but there is no evidence so far",cyberattack,rumor,none,noise,rules,paraphrases
+Lenders grow nervous as Acme Ltd in the country misses a bond payment,supplier_bankruptcy,warning,none,noise,rules,paraphrases
+Auditors question whether Acme Ltd in the country can keep trading,supplier_bankruptcy,warning,none,noise,rules,paraphrases
+Acme Ltd in the country collapses into administration and stops supplying customers,supplier_bankruptcy,onset,none,noise,rules,paraphrases
+Court appoints liquidators at Acme Ltd's the country business; all orders cancelled,supplier_bankruptcy,onset,none,noise,rules,paraphrases
+A rival buys Acme Ltd's the country plant out of administration and restarts supply,supplier_bankruptcy,recovery,none,noise,rules,paraphrases
+Acme Ltd exits creditor protection in the country and reopens its order book,supplier_bankruptcy,recovery,none,noise,rules,paraphrases
+Traders whisper that Acme Ltd in the country cannot pay its bills; the company did not reply,supplier_bankruptcy,rumor,none,noise,rules,paraphrases
+An unsourced newsletter claims Acme Ltd in the country is about to go bust,supplier_bankruptcy,rumor,none,noise,rules,paraphrases
+Acme Ltd wins a design award in the country,none,noise,none,noise,rules,paraphrases
+Acme Ltd appoints a new head of marketing in the country,none,noise,none,noise,rules,paraphrases
+Acme Ltd opens a staff canteen at its the country campus,none,noise,none,noise,rules,paraphrases
+"the country trade fair draws record crowds, with Acme Ltd among the exhibitors",none,noise,none,noise,rules,paraphrases
+Acme Ltd sponsors a school science prize in the country,none,noise,none,noise,rules,paraphrases
+Acme Ltd publishes its annual sustainability report in the country,none,noise,none,noise,rules,paraphrases
+Acme Ltd renews its office lease in the country,none,noise,none,noise,rules,paraphrases
+Analysts leave their rating on Acme Ltd unchanged in the country,none,noise,none,noise,rules,paraphrases
+Acme Ltd completes a planned software upgrade in the country with no downtime,none,noise,none,noise,rules,paraphrases
+Acme Ltd celebrates 25 years of operations in the country,none,noise,none,noise,rules,paraphrases
+Acme Ltd in the country reports quarterly results in line with expectations. The development is not expected to materially affect supply flows involving Acme Ltd (the country).,none,noise,none,noise,qwen2.5:3b,templates
+Acme Ltd announces routine maintenance schedule in the country. The development is not expected to materially affect supply flows involving Acme Ltd (the country).,none,noise,none,noise,qwen2.5:3b,templates
+"Industry outlook for the country remains stable, analysts say. The development is not expected to materially affect supply flows involving Acme Ltd (the country).",none,noise,none,noise,qwen2.5:3b,templates
+Rumours of a looming strike at Acme Ltd in the country. The claim could not be independently verified and no official statement has been issued by Acme Ltd (the country).,labor_strike,rumor,labor_strike,rumor,qwen2.5:3b,templates
+Speculation about sanctions affecting Acme Ltd in the country. The claim could not be independently verified and no official statement has been issued by Acme Ltd (the country).,geopolitical,rumor,geopolitical,rumor,qwen2.5:3b,templates
+Acme Ltd signs new partnership agreement in the country. The development is not expected to materially affect supply flows involving Acme Ltd (the country).,none,noise,none,noise,qwen2.5:3b,templates
+Severe port congestion in the country delays shipments from Acme Ltd. Acme Ltd (the country) reports reduced output. Downstream customers may face shortages and longer lead times.,port_congestion,onset,port_congestion,onset,qwen2.5:3b,templates
+Credit agencies downgrade Acme Ltd in the country; liquidity concerns grow. Early indications suggest possible supply delays involving Acme Ltd (the country) in the coming days.,supplier_bankruptcy,warning,supplier_bankruptcy,warning,qwen2.5:3b,templates
+Acme Ltd in the country files for insolvency; deliveries suspended. Acme Ltd (the country) reports reduced output. Downstream customers may face shortages and longer lead times.,supplier_bankruptcy,onset,supplier_bankruptcy,onset,qwen2.5:3b,templates
+Authorities warn of severe weather approaching the country; Acme Ltd on alert. Early indications suggest possible supply delays involving Acme Ltd (the country) in the coming days.,natural_disaster,warning,natural_disaster,warning,qwen2.5:3b,templates
+Union at Acme Ltd in the country threatens strike action. Early indications suggest possible supply delays involving Acme Ltd (the country) in the coming days.,labor_strike,warning,labor_strike,warning,qwen2.5:3b,templates
+Severe storm and flooding disrupt operations near Acme Ltd in the country. Acme Ltd (the country) reports reduced output. Downstream customers may face shortages and longer lead times.,natural_disaster,onset,natural_disaster,onset,qwen2.5:3b,templates
+New trade restrictions under discussion in the country; Acme Ltd exposed. Early indications suggest possible supply delays involving Acme Ltd (the country) in the coming days.,geopolitical,warning,geopolitical,warning,qwen2.5:3b,templates
+"Port congestion near Acme Ltd in the country eases as backlog clears. Operations at Acme Ltd (the country) are gradually returning to normal, although backlogs are expected to persist.",port_congestion,recovery,port_congestion,recovery,qwen2.5:3b,templates
+Workers at Acme Ltd in the country walk out; production halted. Acme Ltd (the country) reports reduced output. Downstream customers may face shortages and longer lead times.,labor_strike,onset,labor_strike,onset,qwen2.5:3b,templates
+Export curbs in the country hit suppliers including Acme Ltd. Acme Ltd (the country) reports reduced output. Downstream customers may face shortages and longer lead times.,geopolitical,onset,supplier_bankruptcy,onset,qwen2.5:3b,templates
+"Strike at Acme Ltd in the country ends; output ramping back up. Operations at Acme Ltd (the country) are gradually returning to normal, although backlogs are expected to persist.",labor_strike,recovery,labor_strike,recovery,qwen2.5:3b,templates
+"Acme Ltd in the country begins restoring operations after the disaster. Operations at Acme Ltd (the country) are gradually returning to normal, although backlogs are expected to persist.",natural_disaster,recovery,natural_disaster,recovery,qwen2.5:3b,templates
+Reports of financial trouble at Acme Ltd in the country. The claim could not be independently verified and no official statement has been issued by Acme Ltd (the country).,supplier_bankruptcy,rumor,supplier_bankruptcy,rumor,qwen2.5:3b,templates
+Cyberattack takes systems offline at Acme Ltd in the country. Acme Ltd (the country) reports reduced output. Downstream customers may face shortages and longer lead times.,cyberattack,onset,cyberattack,onset,qwen2.5:3b,templates
+Unconfirmed reports of storm damage near Acme Ltd in the country. The claim could not be independently verified and no official statement has been issued by Acme Ltd (the country).,natural_disaster,rumor,natural_disaster,rumor,qwen2.5:3b,templates
+"Trade restrictions in the country partly lifted; Acme Ltd resumes shipments. Operations at Acme Ltd (the country) are gradually returning to normal, although backlogs are expected to persist.",geopolitical,recovery,geopolitical,recovery,qwen2.5:3b,templates
+"Acme Ltd restores systems after cyber incident. Operations at Acme Ltd (the country) are gradually returning to normal, although backlogs are expected to persist.",cyberattack,recovery,cyberattack,recovery,qwen2.5:3b,templates
+Researchers flag threat campaign targeting firms like Acme Ltd. Early indications suggest possible supply delays involving Acme Ltd (the country) in the coming days.,cyberattack,warning,cyberattack,warning,qwen2.5:3b,templates
+Unconfirmed reports of a data breach at Acme Ltd in the country. The claim could not be independently verified and no official statement has been issued by Acme Ltd (the country).,cyberattack,rumor,cyberattack,rumor,qwen2.5:3b,templates
+Unverified reports of port delays affecting Acme Ltd in the country. The claim could not be independently verified and no official statement has been issued by Acme Ltd (the country).,port_congestion,rumor,port_congestion,rumor,qwen2.5:3b,templates
+"Customers of Acme Ltd in the country secure alternate supply after insolvency. Operations at Acme Ltd (the country) are gradually returning to normal, although backlogs are expected to persist.",supplier_bankruptcy,recovery,supplier_bankruptcy,recovery,qwen2.5:3b,templates
+Port backlogs building in the country; carriers warn of delays for Acme Ltd. Early indications suggest possible supply delays involving Acme Ltd (the country) in the coming days.,port_congestion,warning,port_congestion,onset,qwen2.5:3b,templates
+Forecasters expect a cyclone to make landfall close to Acme Ltd in the country by the weekend,natural_disaster,warning,natural_disaster,warning,qwen2.5:3b,paraphrases
+Acme Ltd sandbags its the country plant as river levels climb,natural_disaster,warning,natural_disaster,onset,qwen2.5:3b,paraphrases
+Earthquake shuts the Acme Ltd site in the country; staff evacuated and lines idle,natural_disaster,onset,natural_disaster,onset,qwen2.5:3b,paraphrases
+"Wildfire reaches Acme Ltd's warehouse in the country, forcing an immediate closure",natural_disaster,onset,natural_disaster,onset,qwen2.5:3b,paraphrases
+"Power is back at Acme Ltd in the country a fortnight after the typhoon, and the first trucks have left",natural_disaster,recovery,natural_disaster,recovery,qwen2.5:3b,paraphrases
+Acme Ltd reopens its quake-hit the country factory at half capacity,natural_disaster,recovery,natural_disaster,recovery,qwen2.5:3b,paraphrases
+Social media posts claim a landslide hit Acme Ltd in the country; officials have not commented,natural_disaster,rumor,natural_disaster,rumor,qwen2.5:3b,paraphrases
+"Residents say water may have entered Acme Ltd's the country facility, but nobody has confirmed it",natural_disaster,rumor,none,noise,qwen2.5:3b,paraphrases
+"Vessel queues are lengthening off the country, and Acme Ltd has been told to expect slower sailings",port_congestion,warning,port_congestion,onset,qwen2.5:3b,paraphrases
+Terminal operators in the country caution exporters such as Acme Ltd that berths will be scarce next week,port_congestion,warning,port_congestion,warning,qwen2.5:3b,paraphrases
+Containers from Acme Ltd are stuck at the docks in the country as ships wait twelve days to unload,port_congestion,onset,port_congestion,onset,qwen2.5:3b,paraphrases
+Gridlock at the country's main harbour leaves Acme Ltd's cargo stranded,port_congestion,onset,port_congestion,onset,qwen2.5:3b,paraphrases
+"Waiting times at the country's harbour fall back to two days, freeing Acme Ltd's containers",port_congestion,recovery,none,recovery,qwen2.5:3b,paraphrases
+"Ships are berthing on schedule again in the country, says Acme Ltd",port_congestion,recovery,none,recovery,qwen2.5:3b,paraphrases
+"A freight forum suggests Acme Ltd's boxes are stuck at the the country quayside, though the terminal has not said so",port_congestion,rumor,port_congestion,onset,qwen2.5:3b,paraphrases
+Word among hauliers is that the country's docks are jammed for Acme Ltd; this has not been checked,port_congestion,rumor,port_congestion,warning,qwen2.5:3b,paraphrases
+Staff at Acme Ltd in the country vote on stopping work after pay talks collapse,labor_strike,warning,labor_strike,onset,qwen2.5:3b,paraphrases
+Acme Ltd employees in the country give seven days' notice of industrial action,labor_strike,warning,labor_strike,onset,qwen2.5:3b,paraphrases
+Picket lines go up at Acme Ltd in the country and no goods are leaving the gates,labor_strike,onset,labor_strike,onset,qwen2.5:3b,paraphrases
+Assembly stops at Acme Ltd in the country as employees down tools over wages,labor_strike,onset,labor_strike,onset,qwen2.5:3b,paraphrases
+"Acme Ltd and its employees in the country sign a pay deal, and shifts resume on Monday",labor_strike,recovery,none,recovery,qwen2.5:3b,paraphrases
+Employees return to Acme Ltd's the country plant after a three-week stoppage,labor_strike,recovery,labor_strike,onset,qwen2.5:3b,paraphrases
+An anonymous post says Acme Ltd's the country workforce may down tools; the union declined to comment,labor_strike,rumor,labor_strike,rumor,qwen2.5:3b,paraphrases
+Talk of a walkout is circulating at Acme Ltd in the country without any official word,labor_strike,rumor,labor_strike,rumor,qwen2.5:3b,paraphrases
+Ministers in the country weigh new tariffs that would catch Acme Ltd's products,geopolitical,warning,geopolitical,warning,qwen2.5:3b,paraphrases
+"the country drafts licensing rules for overseas sales, leaving Acme Ltd at risk",geopolitical,warning,geopolitical,warning,qwen2.5:3b,paraphrases
+the country bans overseas sales of key components with immediate effect; Acme Ltd cannot ship,geopolitical,onset,geopolitical,onset,qwen2.5:3b,paraphrases
+Border closure in the country halts Acme Ltd's cross-border deliveries,geopolitical,onset,geopolitical,onset,qwen2.5:3b,paraphrases
+the country drops its export ban and Acme Ltd restarts overseas deliveries,geopolitical,recovery,none,recovery,qwen2.5:3b,paraphrases
+"Customs checks return to normal in the country after the embargo ends, Acme Ltd says",geopolitical,recovery,none,recovery,qwen2.5:3b,paraphrases
+Unnamed diplomats hint that the country could blacklist Acme Ltd; the ministry would not comment,geopolitical,rumor,geopolitical,rumor,qwen2.5:3b,paraphrases
+"A blog alleges Acme Ltd will be caught in a the country embargo, citing no source",geopolitical,rumor,geopolitical,rumor,qwen2.5:3b,paraphrases
+Security agency tells manufacturers such as Acme Ltd to patch a flaw that hackers are probing,cyberattack,warning,cyberattack,onset,qwen2.5:3b,paraphrases
+Phishing wave aimed at the country industry puts Acme Ltd on guard,cyberattack,warning,cyberattack,warning,qwen2.5:3b,paraphrases
+Ransomware locks Acme Ltd's order system in the country; shipments are on hold,cyberattack,onset,cyberattack,onset,qwen2.5:3b,paraphrases
+Hackers knock out Acme Ltd's the country network and production has stopped,cyberattack,onset,cyberattack,onset,qwen2.5:3b,paraphrases
+Acme Ltd's the country servers are running again a week after the ransomware hit,cyberattack,recovery,cyberattack,recovery,qwen2.5:3b,paraphrases
+Acme Ltd brings its ordering platform back online following last week's hack,cyberattack,recovery,cyberattack,recovery,qwen2.5:3b,paraphrases
+A hacker forum boasts of stealing Acme Ltd's files in the country; the firm has not responded,cyberattack,rumor,cyberattack,onset,qwen2.5:3b,paraphrases
+"Posts allege Acme Ltd's the country network was hacked, but there is no evidence so far",cyberattack,rumor,cyberattack,rumor,qwen2.5:3b,paraphrases
+Lenders grow nervous as Acme Ltd in the country misses a bond payment,supplier_bankruptcy,warning,supplier_bankruptcy,warning,qwen2.5:3b,paraphrases
+Auditors question whether Acme Ltd in the country can keep trading,supplier_bankruptcy,warning,supplier_bankruptcy,warning,qwen2.5:3b,paraphrases
+Acme Ltd in the country collapses into administration and stops supplying customers,supplier_bankruptcy,onset,supplier_bankruptcy,onset,qwen2.5:3b,paraphrases
+Court appoints liquidators at Acme Ltd's the country business; all orders cancelled,supplier_bankruptcy,onset,supplier_bankruptcy,onset,qwen2.5:3b,paraphrases
+A rival buys Acme Ltd's the country plant out of administration and restarts supply,supplier_bankruptcy,recovery,supplier_bankruptcy,recovery,qwen2.5:3b,paraphrases
+Acme Ltd exits creditor protection in the country and reopens its order book,supplier_bankruptcy,recovery,supplier_bankruptcy,recovery,qwen2.5:3b,paraphrases
+Traders whisper that Acme Ltd in the country cannot pay its bills; the company did not reply,supplier_bankruptcy,rumor,supplier_bankruptcy,rumor,qwen2.5:3b,paraphrases
+An unsourced newsletter claims Acme Ltd in the country is about to go bust,supplier_bankruptcy,rumor,supplier_bankruptcy,rumor,qwen2.5:3b,paraphrases
+Acme Ltd wins a design award in the country,none,noise,none,noise,qwen2.5:3b,paraphrases
+Acme Ltd appoints a new head of marketing in the country,none,noise,none,noise,qwen2.5:3b,paraphrases
+Acme Ltd opens a staff canteen at its the country campus,none,noise,none,noise,qwen2.5:3b,paraphrases
+"the country trade fair draws record crowds, with Acme Ltd among the exhibitors",none,noise,none,noise,qwen2.5:3b,paraphrases
+Acme Ltd sponsors a school science prize in the country,none,noise,none,noise,qwen2.5:3b,paraphrases
+Acme Ltd publishes its annual sustainability report in the country,none,noise,none,noise,qwen2.5:3b,paraphrases
+Acme Ltd renews its office lease in the country,none,noise,none,noise,qwen2.5:3b,paraphrases
+Analysts leave their rating on Acme Ltd unchanged in the country,none,noise,none,noise,qwen2.5:3b,paraphrases
+Acme Ltd completes a planned software upgrade in the country with no downtime,none,noise,none,noise,qwen2.5:3b,paraphrases
+Acme Ltd celebrates 25 years of operations in the country,none,noise,none,noise,qwen2.5:3b,paraphrases
+Acme Ltd in the country reports quarterly results in line with expectations. The development is not expected to materially affect supply flows involving Acme Ltd (the country).,none,noise,none,noise,llama3.2:3b,templates
+Acme Ltd announces routine maintenance schedule in the country. The development is not expected to materially affect supply flows involving Acme Ltd (the country).,none,noise,none,noise,llama3.2:3b,templates
+"Industry outlook for the country remains stable, analysts say. The development is not expected to materially affect supply flows involving Acme Ltd (the country).",none,noise,none,noise,llama3.2:3b,templates
+Rumours of a looming strike at Acme Ltd in the country. The claim could not be independently verified and no official statement has been issued by Acme Ltd (the country).,labor_strike,rumor,labor_strike,rumor,llama3.2:3b,templates
+Speculation about sanctions affecting Acme Ltd in the country. The claim could not be independently verified and no official statement has been issued by Acme Ltd (the country).,geopolitical,rumor,geopolitical,rumor,llama3.2:3b,templates
+Acme Ltd signs new partnership agreement in the country. The development is not expected to materially affect supply flows involving Acme Ltd (the country).,none,noise,none,noise,llama3.2:3b,templates
+Severe port congestion in the country delays shipments from Acme Ltd. Acme Ltd (the country) reports reduced output. Downstream customers may face shortages and longer lead times.,port_congestion,onset,port_congestion,onset,llama3.2:3b,templates
+Credit agencies downgrade Acme Ltd in the country; liquidity concerns grow. Early indications suggest possible supply delays involving Acme Ltd (the country) in the coming days.,supplier_bankruptcy,warning,supplier_bankruptcy,warning,llama3.2:3b,templates
+Acme Ltd in the country files for insolvency; deliveries suspended. Acme Ltd (the country) reports reduced output. Downstream customers may face shortages and longer lead times.,supplier_bankruptcy,onset,supplier_bankruptcy,onset,llama3.2:3b,templates
+Authorities warn of severe weather approaching the country; Acme Ltd on alert. Early indications suggest possible supply delays involving Acme Ltd (the country) in the coming days.,natural_disaster,warning,natural_disaster,warning,llama3.2:3b,templates
+Union at Acme Ltd in the country threatens strike action. Early indications suggest possible supply delays involving Acme Ltd (the country) in the coming days.,labor_strike,warning,labor_strike,warning,llama3.2:3b,templates
+Severe storm and flooding disrupt operations near Acme Ltd in the country. Acme Ltd (the country) reports reduced output. Downstream customers may face shortages and longer lead times.,natural_disaster,onset,natural_disaster,onset,llama3.2:3b,templates
+New trade restrictions under discussion in the country; Acme Ltd exposed. Early indications suggest possible supply delays involving Acme Ltd (the country) in the coming days.,geopolitical,warning,geopolitical,warning,llama3.2:3b,templates
+"Port congestion near Acme Ltd in the country eases as backlog clears. Operations at Acme Ltd (the country) are gradually returning to normal, although backlogs are expected to persist.",port_congestion,recovery,port_congestion,recovery,llama3.2:3b,templates
+Workers at Acme Ltd in the country walk out; production halted. Acme Ltd (the country) reports reduced output. Downstream customers may face shortages and longer lead times.,labor_strike,onset,labor_strike,onset,llama3.2:3b,templates
+Export curbs in the country hit suppliers including Acme Ltd. Acme Ltd (the country) reports reduced output. Downstream customers may face shortages and longer lead times.,geopolitical,onset,geopolitical,warning,llama3.2:3b,templates
+"Strike at Acme Ltd in the country ends; output ramping back up. Operations at Acme Ltd (the country) are gradually returning to normal, although backlogs are expected to persist.",labor_strike,recovery,labor_strike,recovery,llama3.2:3b,templates
+"Acme Ltd in the country begins restoring operations after the disaster. Operations at Acme Ltd (the country) are gradually returning to normal, although backlogs are expected to persist.",natural_disaster,recovery,natural_disaster,recovery,llama3.2:3b,templates
+Reports of financial trouble at Acme Ltd in the country. The claim could not be independently verified and no official statement has been issued by Acme Ltd (the country).,supplier_bankruptcy,rumor,supplier_bankruptcy,rumor,llama3.2:3b,templates
+Cyberattack takes systems offline at Acme Ltd in the country. Acme Ltd (the country) reports reduced output. Downstream customers may face shortages and longer lead times.,cyberattack,onset,cyberattack,onset,llama3.2:3b,templates
+Unconfirmed reports of storm damage near Acme Ltd in the country. The claim could not be independently verified and no official statement has been issued by Acme Ltd (the country).,natural_disaster,rumor,none,rumor,llama3.2:3b,templates
+"Trade restrictions in the country partly lifted; Acme Ltd resumes shipments. Operations at Acme Ltd (the country) are gradually returning to normal, although backlogs are expected to persist.",geopolitical,recovery,geopolitical,recovery,llama3.2:3b,templates
+"Acme Ltd restores systems after cyber incident. Operations at Acme Ltd (the country) are gradually returning to normal, although backlogs are expected to persist.",cyberattack,recovery,cyberattack,recovery,llama3.2:3b,templates
+Researchers flag threat campaign targeting firms like Acme Ltd. Early indications suggest possible supply delays involving Acme Ltd (the country) in the coming days.,cyberattack,warning,cyberattack,warning,llama3.2:3b,templates
+Unconfirmed reports of a data breach at Acme Ltd in the country. The claim could not be independently verified and no official statement has been issued by Acme Ltd (the country).,cyberattack,rumor,cyberattack,rumor,llama3.2:3b,templates
+Unverified reports of port delays affecting Acme Ltd in the country. The claim could not be independently verified and no official statement has been issued by Acme Ltd (the country).,port_congestion,rumor,port_congestion,rumor,llama3.2:3b,templates
+"Customers of Acme Ltd in the country secure alternate supply after insolvency. Operations at Acme Ltd (the country) are gradually returning to normal, although backlogs are expected to persist.",supplier_bankruptcy,recovery,supplier_bankruptcy,recovery,llama3.2:3b,templates
+Port backlogs building in the country; carriers warn of delays for Acme Ltd. Early indications suggest possible supply delays involving Acme Ltd (the country) in the coming days.,port_congestion,warning,port_congestion,warning,llama3.2:3b,templates
+Forecasters expect a cyclone to make landfall close to Acme Ltd in the country by the weekend,natural_disaster,warning,natural_disaster,warning,llama3.2:3b,paraphrases
+Acme Ltd sandbags its the country plant as river levels climb,natural_disaster,warning,natural_disaster,warning,llama3.2:3b,paraphrases
+Earthquake shuts the Acme Ltd site in the country; staff evacuated and lines idle,natural_disaster,onset,natural_disaster,onset,llama3.2:3b,paraphrases
+"Wildfire reaches Acme Ltd's warehouse in the country, forcing an immediate closure",natural_disaster,onset,natural_disaster,onset,llama3.2:3b,paraphrases
+"Power is back at Acme Ltd in the country a fortnight after the typhoon, and the first trucks have left",natural_disaster,recovery,natural_disaster,recovery,llama3.2:3b,paraphrases
+Acme Ltd reopens its quake-hit the country factory at half capacity,natural_disaster,recovery,natural_disaster,recovery,llama3.2:3b,paraphrases
+Social media posts claim a landslide hit Acme Ltd in the country; officials have not commented,natural_disaster,rumor,natural_disaster,rumor,llama3.2:3b,paraphrases
+"Residents say water may have entered Acme Ltd's the country facility, but nobody has confirmed it",natural_disaster,rumor,none,rumor,llama3.2:3b,paraphrases
+"Vessel queues are lengthening off the country, and Acme Ltd has been told to expect slower sailings",port_congestion,warning,port_congestion,warning,llama3.2:3b,paraphrases
+Terminal operators in the country caution exporters such as Acme Ltd that berths will be scarce next week,port_congestion,warning,port_congestion,warning,llama3.2:3b,paraphrases
+Containers from Acme Ltd are stuck at the docks in the country as ships wait twelve days to unload,port_congestion,onset,port_congestion,onset,llama3.2:3b,paraphrases
+Gridlock at the country's main harbour leaves Acme Ltd's cargo stranded,port_congestion,onset,port_congestion,onset,llama3.2:3b,paraphrases
+"Waiting times at the country's harbour fall back to two days, freeing Acme Ltd's containers",port_congestion,recovery,port_congestion,recovery,llama3.2:3b,paraphrases
+"Ships are berthing on schedule again in the country, says Acme Ltd",port_congestion,recovery,port_congestion,recovery,llama3.2:3b,paraphrases
+"A freight forum suggests Acme Ltd's boxes are stuck at the the country quayside, though the terminal has not said so",port_congestion,rumor,port_congestion,rumor,llama3.2:3b,paraphrases
+Word among hauliers is that the country's docks are jammed for Acme Ltd; this has not been checked,port_congestion,rumor,port_congestion,rumor,llama3.2:3b,paraphrases
+Staff at Acme Ltd in the country vote on stopping work after pay talks collapse,labor_strike,warning,labor_strike,warning,llama3.2:3b,paraphrases
+Acme Ltd employees in the country give seven days' notice of industrial action,labor_strike,warning,labor_strike,warning,llama3.2:3b,paraphrases
+Picket lines go up at Acme Ltd in the country and no goods are leaving the gates,labor_strike,onset,labor_strike,onset,llama3.2:3b,paraphrases
+Assembly stops at Acme Ltd in the country as employees down tools over wages,labor_strike,onset,labor_strike,onset,llama3.2:3b,paraphrases
+"Acme Ltd and its employees in the country sign a pay deal, and shifts resume on Monday",labor_strike,recovery,none,recovery,llama3.2:3b,paraphrases
+Employees return to Acme Ltd's the country plant after a three-week stoppage,labor_strike,recovery,labor_strike,recovery,llama3.2:3b,paraphrases
+An anonymous post says Acme Ltd's the country workforce may down tools; the union declined to comment,labor_strike,rumor,labor_strike,rumor,llama3.2:3b,paraphrases
+Talk of a walkout is circulating at Acme Ltd in the country without any official word,labor_strike,rumor,labor_strike,rumor,llama3.2:3b,paraphrases
+Ministers in the country weigh new tariffs that would catch Acme Ltd's products,geopolitical,warning,geopolitical,warning,llama3.2:3b,paraphrases
+"the country drafts licensing rules for overseas sales, leaving Acme Ltd at risk",geopolitical,warning,geopolitical,warning,llama3.2:3b,paraphrases
+the country bans overseas sales of key components with immediate effect; Acme Ltd cannot ship,geopolitical,onset,geopolitical,warning,llama3.2:3b,paraphrases
+Border closure in the country halts Acme Ltd's cross-border deliveries,geopolitical,onset,geopolitical,onset,llama3.2:3b,paraphrases
+the country drops its export ban and Acme Ltd restarts overseas deliveries,geopolitical,recovery,geopolitical,recovery,llama3.2:3b,paraphrases
+"Customs checks return to normal in the country after the embargo ends, Acme Ltd says",geopolitical,recovery,none,recovery,llama3.2:3b,paraphrases
+Unnamed diplomats hint that the country could blacklist Acme Ltd; the ministry would not comment,geopolitical,rumor,geopolitical,rumor,llama3.2:3b,paraphrases
+"A blog alleges Acme Ltd will be caught in a the country embargo, citing no source",geopolitical,rumor,geopolitical,rumor,llama3.2:3b,paraphrases
+Security agency tells manufacturers such as Acme Ltd to patch a flaw that hackers are probing,cyberattack,warning,cyberattack,warning,llama3.2:3b,paraphrases
+Phishing wave aimed at the country industry puts Acme Ltd on guard,cyberattack,warning,cyberattack,warning,llama3.2:3b,paraphrases
+Ransomware locks Acme Ltd's order system in the country; shipments are on hold,cyberattack,onset,cyberattack,onset,llama3.2:3b,paraphrases
+Hackers knock out Acme Ltd's the country network and production has stopped,cyberattack,onset,cyberattack,onset,llama3.2:3b,paraphrases
+Acme Ltd's the country servers are running again a week after the ransomware hit,cyberattack,recovery,cyberattack,recovery,llama3.2:3b,paraphrases
+Acme Ltd brings its ordering platform back online following last week's hack,cyberattack,recovery,cyberattack,recovery,llama3.2:3b,paraphrases
+A hacker forum boasts of stealing Acme Ltd's files in the country; the firm has not responded,cyberattack,rumor,cyberattack,rumor,llama3.2:3b,paraphrases
+"Posts allege Acme Ltd's the country network was hacked, but there is no evidence so far",cyberattack,rumor,cyberattack,rumor,llama3.2:3b,paraphrases
+Lenders grow nervous as Acme Ltd in the country misses a bond payment,supplier_bankruptcy,warning,supplier_bankruptcy,warning,llama3.2:3b,paraphrases
+Auditors question whether Acme Ltd in the country can keep trading,supplier_bankruptcy,warning,supplier_bankruptcy,rumor,llama3.2:3b,paraphrases
+Acme Ltd in the country collapses into administration and stops supplying customers,supplier_bankruptcy,onset,supplier_bankruptcy,recovery,llama3.2:3b,paraphrases
+Court appoints liquidators at Acme Ltd's the country business; all orders cancelled,supplier_bankruptcy,onset,supplier_bankruptcy,recovery,llama3.2:3b,paraphrases
+A rival buys Acme Ltd's the country plant out of administration and restarts supply,supplier_bankruptcy,recovery,supplier_bankruptcy,recovery,llama3.2:3b,paraphrases
+Acme Ltd exits creditor protection in the country and reopens its order book,supplier_bankruptcy,recovery,supplier_bankruptcy,recovery,llama3.2:3b,paraphrases
+Traders whisper that Acme Ltd in the country cannot pay its bills; the company did not reply,supplier_bankruptcy,rumor,supplier_bankruptcy,rumor,llama3.2:3b,paraphrases
+An unsourced newsletter claims Acme Ltd in the country is about to go bust,supplier_bankruptcy,rumor,none,rumor,llama3.2:3b,paraphrases
+Acme Ltd wins a design award in the country,none,noise,none,noise,llama3.2:3b,paraphrases
+Acme Ltd appoints a new head of marketing in the country,none,noise,none,noise,llama3.2:3b,paraphrases
+Acme Ltd opens a staff canteen at its the country campus,none,noise,none,noise,llama3.2:3b,paraphrases
+"the country trade fair draws record crowds, with Acme Ltd among the exhibitors",none,noise,none,noise,llama3.2:3b,paraphrases
+Acme Ltd sponsors a school science prize in the country,none,noise,none,noise,llama3.2:3b,paraphrases
+Acme Ltd publishes its annual sustainability report in the country,none,noise,none,noise,llama3.2:3b,paraphrases
+Acme Ltd renews its office lease in the country,none,noise,none,noise,llama3.2:3b,paraphrases
+Analysts leave their rating on Acme Ltd unchanged in the country,none,noise,none,noise,llama3.2:3b,paraphrases
+Acme Ltd completes a planned software upgrade in the country with no downtime,none,noise,none,noise,llama3.2:3b,paraphrases
+Acme Ltd celebrates 25 years of operations in the country,none,noise,none,noise,llama3.2:3b,paraphrases

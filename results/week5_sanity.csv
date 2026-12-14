@@ -1,0 +1,5 @@
+check,rank_corr_vs_random_model,n_edges,rank_corr_across_seeds
+model_randomisation_seed_a,0.37628458498023715,45,
+model_randomisation_seed_b,0.6415019762845848,45,
+cross_seed_stability,,45,0.9727272727272728
+edge_shuffle_control_vs_normal,,113,0.04212474085749919

@@ -1,296 +1,352 @@
 # GraphSense: Multi-Echelon Supply Chain Disruption Management
 
-GraphSense is a hybrid Graph Neural Network (GNN) and Large Language Model (LLM) framework designed for smart supply chain disruption management. The GNN module models topological multi-echelon network dependencies to forecast disruption spread across upstream suppliers and downstream buyers, while the LLM module processes multimodal unstructured news text to explain propagation pathways and validate GNN predictions.
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.10%20%7C%203.11-3776AB?style=flat&logo=python&logoColor=white" alt="Python 3.10 | 3.11">
+  <img src="https://img.shields.io/badge/PyTorch-2.3+-EE4C2C?style=flat&logo=pytorch&logoColor=white" alt="PyTorch 2.3+">
+  <img src="https://img.shields.io/badge/PyG-2.5+-3C2179?style=flat" alt="PyG 2.5+">
+  <img src="https://img.shields.io/badge/XGBoost-2.1+-1B998B?style=flat" alt="XGBoost">
+  <img src="https://img.shields.io/badge/Tests-57%20Passed-success?style=flat" alt="Tests 57 Passed">
+  <img src="https://img.shields.io/badge/License-MIT-blue.svg?style=flat" alt="License: MIT">
+</p>
+
+**GraphSense** is an end-to-end framework combining **Spatio-Temporal Graph Neural Networks (GNNs)** and **Large Language Models (LLMs)** for multi-echelon supply chain disruption forecasting, propagation path tracking, and automated explainable root-cause attribution.
+
+By fusing discrete-event physical network dynamics (lead times, inventory safety stocks, spot market price shocks, and capacity deficits) with unstructured multimodal news intelligence, GraphSense predicts both persistent disruption states and early-stage disruption onset.
+
+**Scope:** all data is synthetic, and the language models are small ones that run locally. Current results and open problems are in [STATUS.md](STATUS.md).
 
 ---
 
-## 1. Environment Setup
+## Table of Contents
 
-GraphSense requires **Python 3.10+**. Follow these steps to initialize your local virtual environment:
+- [Key Capabilities](#key-capabilities)
+- [System Architecture](#system-architecture)
+- [Repository Structure](#repository-structure)
+- [Quickstart & Installation](#quickstart--installation)
+- [Data Pipeline & Simulation](#data-pipeline--simulation)
+- [Dataset Loading & Causal Embargoing](#dataset-loading--causal-embargoing)
+- [Results](#results)
+- [Baseline Benchmark Results](#baseline-benchmark-results)
+- [Reproducing Everything](#reproducing-everything)
+- [Comprehensive Data Dictionary](#comprehensive-data-dictionary)
+- [Verification & Unit Tests](#verification--unit-tests)
+- [License & Citation](#license--citation)
 
+---
+
+## Key Capabilities
+
+1. **Multi-Echelon Physical Topology**
+   - Explicit directed acyclic graph (DAG) modeling 5 real-world tiers:
+     $$\text{Raw Materials (RM)} \longrightarrow \text{Component Suppliers (CS)} \longrightarrow \text{Manufacturers (MF)} \longrightarrow \text{Distribution Centers (DC)} \longrightarrow \text{Retailers (RT)}$$
+   - Captures single-source vulnerabilities, multi-source supplier dependency fractions ($\sum w_i = 1.0$), and multimodal freight transit modes (sea, air, rail, road).
+
+2. **Physically Grounded Disruption Simulation**
+   - Endogenous inventory depletion dynamics with order transit lag delays.
+   - Spot market cost surges during regional bottlenecks.
+   - Ground-truth edge attribution tracking ($\text{contribution} = w_{ij} \times [1 - \text{fill\_rate}_i]$) for quantitative Explainable AI (XAI) validation.
+
+3. **Leakage-Free Spatio-Temporal Protocol**
+   - Strict chronological train/validation/test splits (60% / 20% / 20%).
+   - Automatic 7-day lookahead boundary embargoing ($[t_{\text{boundary}} - H, t_{\text{boundary}} - 1]$) guaranteeing zero label leakage.
+   - Forward-fill temporal imputation using training split medians with full reversibility.
+
+4. **Dual Forecasting Formulation**
+   - **Disruption State ($y_{\text{disrupt}}$)**: Predicts whether facility fill rate falls below 80% across the next 7 days.
+   - **Onset Emergence ($y_{\text{onset}}$)**: Evaluated *strictly on currently-healthy nodes* ($\text{disrupted\_now} = 0$), measuring early-warning shock emergence rather than trivial persistence.
+
+---
+
+## System Architecture
+
+```mermaid
+flowchart TD
+    subgraph DataEngine["1. Data Engine & Physical Simulation"]
+        Sim["Multi-Echelon Simulator\n(140 Nodes, 5 Echelons, Transit Lags)"] --> RawData["Static Nodes, Edges, Time-series, Shocks"]
+        NewsEngine["Synthetic News Stream\n(Credibility, Polarity, Entities)"] --> RawData
+    end
+
+    subgraph FeaturePipeline["2. Feature Engineering & Causal Preprocessing"]
+        RawData --> Embargo["Temporal Split & Boundary Embargo\n(Purge H=7 Lookahead Overlap)"]
+        Embargo --> FeatNode["Node Features (64D)\n- Static Attributes (16D)\n- Causal Lags (t-1, t-3, t-7)\n- Rolling 7-day μ, σ, Δ"]
+        FeatNode --> FeatGraph["Neighbor Graph Features (112D)\n- 1-Hop In/Out Aggregates\n- Weighted Supplier Means\n- 2-Hop Upstream Aggregates"]
+    end
+
+    subgraph ModelingEngine["3. Predictive & Explanatory Models"]
+        FeatGraph --> MLBaselines["Tabular Baselines\n- Balanced Logistic Regression\n- Scale-Pos XGBoost"]
+        FeatGraph --> SpatioTemporalGNN["Spatio-Temporal GNN\n(GATv2 / Spatio-Temporal GraphConv)"]
+        SpatioTemporalGNN --> Preds["Dual Target Predictions\n• y_disrupt (General Risk)\n• y_onset (Early Shock Warning)"]
+    end
+
+    subgraph XAI_LLM["4. Explanation & Decision Support"]
+        Preds --> EdgeAttribution["GNN Edge Attribution vs.\nGround-Truth Shortfall Deficits"]
+        EdgeAttribution --> LLM["LLM Synthesis\n(Cross-examines News & Edge Paths)"]
+        LLM --> ActionableReport["Root-Cause Briefing &\nMitigation Directives"]
+    end
+```
+
+---
+
+## Repository Structure
+
+```
+Graphsense/
+├── configs/
+│   └── default.json               # Simulation and experiment hyperparameters
+├── data/                          # Multi-seed synthetic supply chain datasets
+│   ├── seed_42/                   # Tensors, CSV tables, meta schemas
+│   ├── seed_43/
+│   └── seed_44/
+├── data_large_v1/, data_large_v2/ # 1,095 days, 150 events, seeds 42-46 (generated, git-ignored)
+├── generate_synthetic_supply_chain.py      # Simulator v1
+├── generate_synthetic_supply_chain_v2.py   # Simulator v2 (noisier observations; --version v1 matches v1)
+├── scripts/
+│   ├── make_data.sh               # Shell pipeline to generate multi-seed datasets
+│   └── explore.py                 # Network topology and shock exploratory analysis
+├── src/graphsense/                # Core GraphSense library
+│   ├── __init__.py
+│   ├── baselines.py               # Prevalence, Persistence, Logistic, and XGBoost models
+│   ├── data.py                    # PyG Data loader, split embargoing, imputation
+│   ├── eval.py                    # PR-AUC, ROC-AUC, Recall@P80, per-tier metrics
+│   ├── features.py                # Causal lag generator & 2-hop topological neighbor aggregator
+│   ├── run_baselines.py           # Week 2 baselines
+│   ├── run_week3.py               # Feature ablations, onset decomposition
+│   ├── models.py, train_gnn.py, run_week4.py    # MLP and GCN, with graph controls
+│   ├── models_w5.py, explain.py   # GATv2, temporal GAT, explainers
+│   ├── run_week5_corrected.py     # Corrected Week 5 evaluation (use instead of run_week5.py)
+│   ├── llm.py, news_extraction.py # Local LLM client, news classification
+│   ├── memo.py                    # Root-cause memos and the evidence checker
+│   ├── run_week7.py, closed_loop.py             # Stress tests, feedback loop
+│   ├── demo.py, paper_figures.py  # Offline demo page, paper figures
+│   ├── stats.py                   # Wilcoxon test and block bootstrap
+│   └── utils.py                   # Reproducibility seeds and path helpers
+├── tests/                         # Pytest suite (57 tests)
+├── results/                       # Benchmark outputs and figures
+│   ├── demo.html                  # Offline demo (open in a browser)
+│   ├── week*_summary.md           # One summary per stage
+│   ├── baselines.csv              # Aggregated metrics across seeds 42, 43, 44
+│   ├── baselines.md               # Publication-ready Markdown baseline tables
+│   └── figures/                   # High-resolution network & performance visualizations
+├── audit/                         # Audit verification and diagnostic test suite
+├── pyproject.toml                 # Package configuration
+└── requirements.txt               # Pinned dependencies
+```
+
+---
+
+## Quickstart & Installation
+
+### 1. Prerequisites
+- Python **3.10** or **3.11**
+- macOS, Linux, or WSL2
+
+### 2. Setup Environment
 ```bash
-# 1. Create a Python 3.10+ virtual environment
+# Clone the repository
+git clone https://github.com/shiva2609/GraphSense.git
+cd GraphSense
+
+# Create and activate virtual environment
 python3.11 -m venv .venv
 source .venv/bin/activate
 
-# 2. Upgrade pip and install pinned dependencies
+# Upgrade pip and install pinned dependencies
 pip install --upgrade pip
 pip install -r requirements.txt
 
-# 3. Install GraphSense in editable development mode
+# Install GraphSense in editable mode
 pip install -e .
 ```
 
-*Optional Experiment Tracking*: Uncomment `mlflow==2.15.1` in `requirements.txt` if you wish to track runs.
-
 ---
 
-## 2. Synthetic Data Generation
+## Data Pipeline & Simulation
 
-GraphSense uses a multi-echelon physical simulation (`generate_synthetic_supply_chain.py`) modeling lead-time transit lags, inventory buffering, spot-market substitutions, and ground-truth edge attribution.
+GraphSense includes a multi-echelon discrete-event simulator (`generate_synthetic_supply_chain.py`) modeling 140 industrial facilities across 5 echelons with haversine transit distances, transportation modes, and stochastic exogenous shocks.
 
-To generate the datasets for seeds `42`, `43`, and `44` using default arguments:
+To generate the standard datasets for seeds `42`, `43`, and `44`:
 
 ```bash
 bash scripts/make_data.sh
 ```
 
-Outputs are written to:
-- `data/seed_42/`
-- `data/seed_43/`
-- `data/seed_44/`
-
-Each directory contains:
-- `nodes.csv`: Static facility attributes.
-- `edges.csv`: Directed supplier-to-customer relationships.
-- `node_timeseries.csv`: Daily observable signals and prediction targets.
-- `events.csv`: Ground-truth exogenous disruption shocks.
-- `news.csv`: Synthetic news articles with credibility and sentiment labels.
-- `edge_attribution.csv`: Ground-truth edge transmission contributions for XAI evaluation.
-- `graph_tensors.npz`: Compressed PyTorch-ready tensor arrays.
-- `meta.json`: Feature schemas, shapes, and split codes.
-- `config.json`: Complete simulation arguments for exact reproducibility.
+Outputs generated in `data/seed_<ID>/`:
+* `nodes.csv`: Static facility attributes (capacity, resilience, financial health, coordinates).
+* `edges.csv`: Directed supplier $\to$ buyer dependency links with contract types.
+* `node_timeseries.csv`: 365 daily steps of observed signals (inventory, fill rate, lead time ratio).
+* `events.csv`: Exogenous shock records (hurricanes, port strikes, cyberattacks).
+* `news.csv`: Multimodal unstructured news text with credibility and sentiment labels.
+* `edge_attribution.csv`: Ground-truth edge transmission shortfall contributions.
+* `graph_tensors.npz`: Compact tensor matrices ready for PyTorch Geometric.
 
 ---
 
-## 3. Dataset Loading & Temporal Splitting
+## Dataset Loading & Causal Embargoing
 
-Load preprocessed PyTorch Geometric `Data` objects via `src/graphsense/data.py`:
+GraphSense enforces strict causal discipline. Target labels look ahead $H = 7$ days. When loading data, boundary days are quarantined to prevent train-test contamination:
 
 ```python
 from graphsense.data import load_dataset, get_snapshot
 
-# Load seed 42 with strict temporal boundary embargoing (zero label leakage)
+# Load seed 42 with automatic boundary leakage purging
 data = load_dataset("data/seed_42", purge_boundary_leakage=True)
 
 print(data)
-# Data(x=[140, 16], edge_index=[2, 249], edge_attr=[249, 8],
-#      x_dyn=[365, 140, 6], y_disrupt=[365, 140], y_onset=[365, 140], ...)
+# Data(
+#   x=[140, 16],               # Static facility features
+#   edge_index=[2, 249],       # Directed supplier-to-buyer edges
+#   edge_attr=[249, 8],        # Edge attributes (transit mode, distance, dependency)
+#   x_dyn=[365, 140, 6],       # Daily observable time-series
+#   y_disrupt=[365, 140],      # Forward 7-day disruption target
+#   y_onset=[365, 140]         # Forward 7-day onset target
+# )
 
-# Extract single time-step snapshot graph for GNN message passing
-snapshot_t = get_snapshot(data, t=100)
-print(snapshot_t.x.shape)  # [140, 22] (16 static + 6 dynamic features)
+# Extract single time-step snapshot for message passing
+snapshot_t = get_snapshot(data, t=120)
+print(snapshot_t.x.shape)      # [140, 22] (16 static + 6 dynamic features)
 ```
-
-### Missingness Handling
-Dynamic observable features contain ~2% missing entries (NaNs). `src/graphsense/data.py` treats NaNs via:
-1. **Missingness Mask**: Preserves an exact boolean mask `x_dyn_missing` (`True` where NaN occurred).
-2. **Forward-Fill**: Propagates the most recent observation forward across time per node and feature.
-3. **Training Median Imputation**: Any initial NaNs (e.g., at $t=0$) are imputed using medians calculated solely from the training split to prevent validation/test leakage.
-4. **Reversible**: Call `revert_imputation(data.x_dyn, data.x_dyn_missing)` to recover the raw un-imputed tensor.
-
-### Temporal Splits & Boundary Leakage Purging
-Because targets look forward over a horizon of $H = 7$ days ($[t+1, t+H]$):
-- Training days near the boundary ($t \in [t_{\text{val\_start}} - H, t_{\text{val\_start}} - 1]$) have labels computed from validation set days.
-- Validation days near the boundary ($t \in [t_{\text{test\_start}} - H, t_{\text{test\_start}} - 1]$) have labels computed from test set days.
-- When `purge_boundary_leakage=True` (default), these 7 days prior to each split boundary are explicitly embargoed, guaranteeing strictly non-overlapping, leak-free evaluation.
 
 ---
 
-## 4. Running Verification Tests
+## Results
 
-Run the full test suite with `pytest`:
+Predicting a **new** disruption within 7 days on `data_large_v2`: 5 simulated networks, 1,095 days and 150 events each. Guessing scores 0.089. Details, confidence intervals and limits are in [STATUS.md](STATUS.md).
 
-```bash
-pytest tests/test_data.py -v
-```
+| Model | Test PR-AUC |
+|---|---:|
+| XGBoost (node_neighbour_v2) | 0.2147 ± 0.0517 |
+| GATv2 (L=2) | 0.1955 ± 0.0673 |
+| GCN (upstream, L=2) | 0.1864 ± 0.0589 |
+| TemporalGAT (K=7) | 0.1779 ± 0.0591 |
+| TemporalGAT (K=14) | 0.1773 ± 0.0662 |
+| XGBoost (node_only) | 0.1742 ± 0.0658 |
+| MLP | 0.1549 ± 0.0686 |
 
-Tests verify:
-1. **DAG & Tier Hierarchy**: Confirms the network is acyclic, directed supplier $\to$ customer, with edges exclusively between adjacent echelons ($k \to k+1$, exactly 0 skip edges).
-2. **Buyer Dependency Weights**: Confirms all inbound weights sum to $1.0 \pm 10^{-5}$ per customer.
-3. **No Isolated Nodes**: Confirms every node has degree $> 0$ (all raw materials have out-degree $> 0$, all retailers have in-degree $> 0$).
-4. **Leak-Free Temporal Splits**: Confirms disjoint splits, temporal monotonicity, and zero label leakage across boundaries.
-5. **Tensor Shape Integrity**: Validates consistency between `graph_tensors.npz` and `meta.json`.
-6. **Imputation Reversibility**: Validates exact recovery of raw NaN states.
+- **Supplier information helps.** It adds 0.041 to XGBoost, and the graph models beat an MLP with the same inputs.
+- **The graph models do not beat XGBoost** with supplier features.
+- **Attention is a poor explanation here.** Ranking suppliers by unusual readings, or by share of supply, finds the true cause better than attention does.
+- **Local LLMs classify news well**: 74% to 86% of 58 reworded headlines fully correct. Adding news gives a gain of about 0.01.
+- **LLM root-cause memos are not reliable yet.** At best 81% pass the automatic evidence check, and they name the true supplier less often than a random pick would.
+- **Retraining on alert outcomes did not help**, and hurt slightly when the type of shock changed.
 
----
-
-## 5. Exploratory Analysis & Visualizations
-
-To reproduce the exploratory analysis and generate paper figures:
-
-```bash
-python scripts/explore.py --data_dir data/seed_42 --out_dir results/figures
-```
-
-Generated figures in `results/figures/`:
-- `network_by_tier.png`: Multi-echelon graph arranged by tier (RM $\to$ CS $\to$ MF $\to$ DC $\to$ RT) highlighting single-sourced bottleneck connections.
-- `degree_distribution.png`: In-degree, out-degree, and customer in-degree by echelon.
-- `single_source_share.png`: Vulnerability breakdown of single-sourced buyers across tiers.
-- `node_timeseries_event.png`: Observed signals (fill rate, inventory, lead time, utilization) during an epicenter shock.
-- `disruption_propagation.png`: Multi-tier disruption cascade over time paired with ground-truth edge attribution contributions.
+Summaries: [Week 5](results/week5c_summary.md), [news](results/week6_news_summary.md), [memos](results/week6_memo_summary.md), [stress tests](results/week7_stress_summary.md), [closed loop](results/week7_closed_loop_summary.md). To see example alerts, open `results/demo.html` in a browser.
 
 ---
 
-## 6. Non-GNN Baselines & Evaluation Harness (Week 2)
+## Baseline Benchmark Results
 
-Week 2 establishes standard tabular baselines and a reusable evaluation harness before training any GNN:
+These are the Week 2 results on the small v1 dataset (365 days, 30 events). Evaluated across test sets for seeds **42, 43, and 44** with chronological splits and embargoing:
 
-### Feature Sets
-1. **`node_only` (64 features)**:
-   - 16 static facility attributes.
-   - 6 observable dynamic features at day $t$ (`inventory_days`, `utilization`, `on_time_delivery`, `lead_time_ratio`, `spot_price_index`, `news_risk_score`).
-   - Causal lags at $t-1, t-3, t-7$ (18 features, clamped to day 0 with zero future leakage).
-   - Rolling 7-day mean and std (12 features).
-   - 7-day change ($x_t - x_{t-7}$, 6 features).
-   - Missingness indicators at day $t$ (6 features).
-2. **`node_neighbour` (112 features)**:
-   - All 64 `node_only` features.
-   - Direct upstream supplier mean, max, and min (18 features).
-   - Dependency-weighted direct upstream supplier mean (6 features).
-   - Direct downstream customer mean, max, and min (18 features).
-   - 2-hop upstream supplier mean (6 features).
+### Primary Test Performance Summary
 
-### Models Evaluated
-- **Prevalence Baseline**: Predicts constant training class prevalence.
-- **Oracle Persistence**: Empirical benchmark predicting current disrupted status (reference only, uses simulator ground truth).
-- **Logistic Regression**: Class-balanced, standardized features, tuned $C$ and threshold on validation set.
-- **XGBoost**: `scale_pos_weight` from class ratio, early stopping on validation set, tuned hyperparameters and threshold on validation set.
+| Target | Model | Feature Set | PR-AUC (Primary) ↑ | ROC-AUC ↑ | F1 Score ↑ | Recall @ P80 ↑ |
+| :--- | :--- | :--- | :---: | :---: | :---: | :---: |
+| **Disruption State** (`y_disrupt`) | **XGBoost** | `node_only` | **0.9012 ± 0.0656** | **0.9439 ± 0.0258** | 0.8319 ± 0.0843 | **0.8241 ± 0.1142** |
+| Disruption State (`y_disrupt`) | XGBoost | `node_neighbour` | 0.8972 ± 0.0721 | 0.9428 ± 0.0270 | 0.8326 ± 0.0861 | 0.8194 ± 0.1261 |
+| Disruption State (`y_disrupt`) | Logistic Regression | `node_neighbour` | 0.8846 ± 0.0800 | 0.9276 ± 0.0374 | 0.8101 ± 0.0955 | 0.8011 ± 0.1292 |
+| Disruption State (`y_disrupt`) | Prevalence Baseline | `node_neighbour` | 0.2235 ± 0.0785 | 0.5000 ± 0.0000 | 0.3607 ± 0.1092 | 0.0000 ± 0.0000 |
+| Disruption State (`y_disrupt`) | *Oracle Persistence (Ref)* | `reference` | 0.8282 ± 0.0823 | 0.9028 ± 0.0477 | 0.8823 ± 0.0577 | 0.8124 ± 0.0967 |
+| **Onset Emergence** (`y_onset`) | **XGBoost** | `node_neighbour` | **0.2157 ± 0.0545** | **0.7111 ± 0.0596** | **0.1555 ± 0.0931** | **0.0560 ± 0.0769** |
+| Onset Emergence (`y_onset`) | Logistic Regression | `node_neighbour` | 0.1076 ± 0.0803 | 0.6435 ± 0.0739 | 0.1134 ± 0.1129 | 0.0023 ± 0.0027 |
+| Onset Emergence (`y_onset`) | Prevalence Baseline | `node_neighbour` | 0.0494 ± 0.0321 | 0.5000 ± 0.0000 | 0.0930 ± 0.0574 | 0.0000 ± 0.0000 |
 
-### Running the Baselines & Benchmark
+> Predicting an ongoing disruption is easy here because the simulator's on-time delivery, utilisation and spot price signals almost reveal it. Predicting a new onset is the real task, and these test splits hold only 3 to 7 events each. Use the larger dataset above for conclusions.
+
+### Reproducing Baselines
 ```bash
 python -m graphsense.run_baselines
 ```
-Outputs:
-- `results/baselines.csv`: Machine-readable metrics aggregated across seeds 42, 43, 44.
-- `results/baselines.md`: Formatted publication markdown table with per-tier PR-AUC breakdown.
-- `results/figures/baseline_pr_curves.png`: Precision-Recall curves on test set for both targets.
 
 ---
 
-## 7. Comprehensive Data Dictionary
+## Comprehensive Data Dictionary
 
-### `nodes.csv` (Static Facility Attributes)
-- `node_id`: Unique integer identifier for each facility ($0 \dots N-1$).
-- `name`: Facility code name prefixed by echelon (`RM_xxx`, `CS_xxx`, `MF_xxx`, `DC_xxx`, `RT_xxx`).
-- `echelon`: Supply chain tier index ($0$: raw material, $1$: component supplier, $2$: manufacturer, $3$: distribution center, $4$: retailer).
-- `node_type`: String name corresponding to the supply chain echelon.
-- `country`: Operating country where the facility is located.
-- `region`: Geographic world region of the facility (`Asia`, `Europe`, `N.America`, `S.America`).
-- `lat`: Facility latitude in degrees ($-85^\circ$ to $+85^\circ$).
-- `lon`: Facility longitude in degrees.
-- `capacity`: Maximum daily production/processing throughput (units/day, lognormal distribution).
-- `target_inventory_days`: Target buffer inventory level in days of forward production cover.
-- `resilience`: Resilience parameter in $[0, 1]$ governing shock dampening capability.
-- `financial_health`: Balance sheet stability rating in $[0, 1]$ governing bankruptcy resistance.
-- `base_reliability`: Baseline probability in $[0, 1]$ of fulfilling orders on-time without operational delay.
-- `base_utilization`: Baseline nominal operating capacity utilization rate in $[0.60, 0.85]$.
-- `port_dependent`: Binary indicator ($1$ if facility depends on ocean freight shipping routes, $0$ otherwise).
-- `in_degree`: Total count of upstream suppliers delivering to this facility.
-- `out_degree`: Total count of downstream customer facilities supplied by this facility.
-- `criticality`: Normalized downstream customer dependency criticality score in $[0, 1]$.
+<details>
+<summary><b>Click to expand full schema specifications</b></summary>
 
-### `edges.csv` (Directed Supplier $\to$ Customer Links)
-- `edge_id`: Unique integer identifier for the directed physical edge.
-- `src`: Source facility node identifier (supplier, upstream tier $k-1$).
-- `dst`: Destination facility node identifier (customer/buyer, downstream tier $k$).
-- `distance_km`: Great-circle haversine physical transit distance in kilometers.
-- `transport_mode`: Logistical transport method (`road`, `rail`, `sea`, `air`).
-- `lead_time_days`: Physical shipment transit duration in days.
-- `lag_days`: Discrete simulation propagation delay in days based on scaled lead time.
-- `dependency_weight`: Fraction of buyer's total inbound input volume sourced from this supplier ($\sum = 1.0$ per buyer).
-- `is_single_source`: Binary flag ($1$ if buyer relies solely on this supplier, $0$ if multi-sourced).
-- `contract_type`: Commercial procurement arrangement (`long_term`, `framework`, `spot`).
+### 1. `nodes.csv` (Static Facility Attributes)
+* `node_id`: Unique integer identifier ($0 \dots N-1$).
+* `name`: Facility code name prefixed by tier (`RM_xxx`, `CS_xxx`, `MF_xxx`, `DC_xxx`, `RT_xxx`).
+* `echelon`: Supply chain tier index ($0$: Raw Material, $1$: Component Supplier, $2$: Manufacturer, $3$: Distribution Center, $4$: Retailer).
+* `capacity`: Daily processing throughput capacity (units/day).
+* `resilience`: Internal shock absorption coefficient in $[0, 1]$.
+* `financial_health`: Balance sheet stability rating in $[0, 1]$ governing bankruptcy resistance.
+* `base_reliability`: Nominal order fulfillment reliability in $[0, 1]$.
+* `criticality`: Downstream buyer dependency importance score in $[0, 1]$.
+* `port_dependent`: Binary indicator ($1$ if dependent on maritime harbor routes).
 
-### `node_timeseries.csv` (Daily Observations & Labels)
-- `day`: Simulation calendar day index ($0 \dots T-1$).
-- `node_id`: Target facility node identifier.
-- `inventory_days`: Current available inventory stock in days of forward production cover.
-- `utilization`: Observed operating capacity utilization fraction in $[0, 1]$.
-- `on_time_delivery`: Observed historical order delivery punctuality rate in $[0, 1]$.
-- `lead_time_ratio`: Ratio of current effective shipment lead time to nominal contracted lead time ($\ge 0.5$).
-- `spot_price_index`: Relative price index of input purchases on the open spot market.
-- `news_risk_score`: Trailing 7-day weighted negative sentiment and entity mention risk signal.
-- `output_fill_rate`: Fraction of demanded output successfully produced and shipped in $[0, 1]$.
-- `disrupted_now`: Binary indicator ($1$ if `output_fill_rate` $< 0.80$ on this day, $0$ otherwise).
-- `y_disrupt_next_7d`: Binary target ($1$ if node experiences `output_fill_rate` $< 0.80$ at any point in days $t+1 \dots t+7$, $0$ otherwise).
-- `y_onset_next_7d`: Binary target ($1$ if node is not currently disrupted but experiences disruption in days $t+1 \dots t+7$, $0$ otherwise).
-- `y_severity_next_7d`: Continuous target measuring maximum capacity loss ($1 - \min \text{fill rate}$) over days $t+1 \dots t+7$.
-- `label_valid`: Binary validity flag ($1$ if 7-day lookahead window lies within simulation timeframe, $0$ for final 7 days).
-- `split`: Temporal split assignment string (`train`, `val`, `test`).
+### 2. `edges.csv` (Supplier $\to$ Buyer Physical Links)
+* `edge_id`: Unique directed edge identifier.
+* `src`: Upstream supplier node ID.
+* `dst`: Downstream buyer node ID.
+* `distance_km`: Haversine physical transit distance in kilometers.
+* `transport_mode`: Freight transit mode (`road`, `rail`, `sea`, `air`).
+* `lead_time_days`: Physical shipping transit duration in days.
+* `dependency_weight`: Normalized share of buyer's inbound volume sourced via this edge ($\sum w = 1.0$).
+* `is_single_source`: Binary flag ($1$ if buyer has no alternative supplier).
 
-### `events.csv` (Exogenous Disruption Shocks)
-- `event_id`: Unique integer identifier for the disruption event.
-- `event_type`: Categorical disruption class (`natural_disaster`, `port_congestion`, `labor_strike`, `geopolitical`, `cyberattack`, `supplier_bankruptcy`).
-- `epicenter_node`: Facility node identifier at the origin of the disruption shock.
-- `epicenter_name`: Facility name at the epicenter.
-- `country`: Operating country where the epicenter shock originates.
-- `start_day`: Simulation day when the disruption begins.
-- `duration_days`: Duration of the disruption shock in days.
-- `severity`: Magnitude of initial capacity loss fraction at the epicenter in $[0, 1]$.
-- `radius_km`: Geographic impact radius in km for regional disruptions ($0$ for node-level events).
-- `n_affected`: Number of supply chain facilities within direct geographic or institutional scope.
-- `affected_nodes`: Semicolon-delimited string of facility node IDs directly impacted by the shock.
+### 3. `node_timeseries.csv` (Daily Observations)
+* `day`: Simulation day index ($0 \dots T-1$).
+* `inventory_days`: Current safety stock in days of forward production cover.
+* `utilization`: Operational capacity utilization fraction in $[0, 1]$.
+* `on_time_delivery`: Observed historical delivery punctuality in $[0, 1]$.
+* `lead_time_ratio`: Observed transit time divided by contracted baseline.
+* `output_fill_rate`: Fraction of demanded output successfully produced and shipped ($< 0.80$ defines disruption).
+* `y_disrupt_next_7d`: Target indicator for disruption occurrence in $[t+1, t+7]$.
+* `y_onset_next_7d`: Target indicator for new disruption emergence in $[t+1, t+7]$ given $\text{healthy at } t$.
 
-### `news.csv` (Synthetic News for LLM Module)
-- `news_id`: Unique integer identifier for the synthetic news article.
-- `day`: Simulation day when the article was published.
-- `date`: Calendar date of article publication (ISO-8601 `YYYY-MM-DD`).
-- `headline`: Generated article headline text describing supply chain developments.
-- `body`: Short narrative paragraph detailing operational status.
-- `node_id`: Primary supply chain facility mentioned in the article.
-- `entity`: Name of the referenced facility.
-- `country`: Operating country referenced in the article.
-- `phase`: Narrative lifecycle phase (`warning`, `onset`, `recovery`, `rumor`, `noise`).
-- `event_type`: Associated disruption type, or `none` for noise articles.
-- `event_id`: Identifier of linked event in `events.csv`, or $-1$ for rumors/noise.
-- `is_true_event`: Ground-truth boolean flag (`True` if reporting an actual disruption, `False` if rumor or noise).
-- `sentiment`: Synthetic sentiment polarity score in $[-1.0, 1.0]$.
-- `source_reliability`: Synthetic publisher credibility score in $[0.0, 1.0]$.
+### 4. `edge_attribution.csv` (Ground-Truth Explanations)
+* `day`: Day shortfall crossed the physical transit edge.
+* `edge_id`: Edge carrying the deficit.
+* `contribution`: Weighted shortfall: $w_{ij} \times (1 - \text{fill\_rate}_i)$.
+* `dst_node`: Buyer affected by the upstream shortfall.
 
-### `edge_attribution.csv` (Ground-Truth Explanation Annotations)
-- `day`: Simulation day when shortfall was transmitted downstream.
-- `edge_id`: Directed edge identifier responsible for transmitting input deficit downstream.
-- `contribution`: Weighted contribution of supplier shortfall to buyer deficit: $\text{dependency\_weight} \times (1 - \text{supplier\_fill\_rate})$.
-- `dst_node`: Customer/buyer facility receiving the input shortfall.
-- `dst_disrupted`: Binary status ($1$ if buyer's own output fill rate fell below 0.80 on this day, $0$ otherwise).
+</details>
 
-### `graph_tensors.npz` (Array Features)
-- `x_static`: Static node feature array $[N, 16]$.
-- `edge_index`: Graph connectivity coordinate array $[2, E]$.
-- `edge_attr`: Static edge attribute array $[E, 8]$.
-- `x_dyn`: Dynamic node feature array $[T, N, 6]$.
-- `y_disrupt`: Forward 7-day binary disruption label array $[T, N]$.
-- `y_onset`: Forward 7-day binary disruption onset label array $[T, N]$.
-- `y_severity`: Forward 7-day continuous severity loss label array $[T, N]$.
-- `disrupted_now`: Current day binary disruption status array $[T, N]$.
-- `label_valid`: Simulation horizon validity boolean mask array $[T]$.
-- `split`: Temporal split assignment code array $[T]$ ($0$: train, $1$: val, $2$: test).
-- `edge_gt_contribution`: Ground-truth transmission attribution matrix $[T, E]$ for GNN explanation evaluation.
+---
 
-### Static Features (16 columns in `x_static`)
-- `is_raw_material`: One-hot binary indicator for echelon 0 (raw material producer).
-- `is_component_supplier`: One-hot binary indicator for echelon 1 (tier-1 component supplier).
-- `is_manufacturer`: One-hot binary indicator for echelon 2 (final assembly manufacturer).
-- `is_distribution_center`: One-hot binary indicator for echelon 3 (distribution center).
-- `is_retailer`: One-hot binary indicator for echelon 4 (point-of-sale retailer).
-- `lat_norm`: Latitude normalized to $[-1, 1]$ via $\text{lat} / 90$.
-- `lon_norm`: Longitude normalized to $[-1, 1]$ via $\text{lon} / 180$.
-- `log_capacity_z`: Standardized z-score of logarithmic facility capacity.
-- `target_inv_days_norm`: Normalized target buffer inventory days ($\text{days} / 30$).
-- `resilience`: Resilience parameter in $[0, 1]$ measuring internal shock dampening.
-- `financial_health`: Balance sheet health in $[0, 1]$ governing bankruptcy resistance.
-- `base_reliability`: Baseline fulfillment reliability fraction in $[0, 1]$.
-- `in_degree_norm`: In-degree normalized by maximum network in-degree.
-- `out_degree_norm`: Out-degree normalized by maximum network out-degree.
-- `criticality`: Downstream dependency criticality score in $[0, 1]$.
-- `port_dependent`: Binary indicator ($1$ if node connects to sea maritime shipping, $0$ otherwise).
+## Verification & Unit Tests
 
-### Edge Features (8 columns in `edge_attr`)
-- `distance_norm`: Haversine physical transit distance divided by $10{,}000\text{ km}$.
-- `lead_time_norm`: Expected shipment lead time divided by $30\text{ days}$.
-- `dependency_weight`: Customer dependency fraction on this supplier ($\sum = 1.0$ per customer).
-- `is_single_source`: Binary indicator ($1$ if supplier is customer's sole supplier, $0$ otherwise).
-- `mode_road`: Binary one-hot indicator for road freight transit.
-- `mode_rail`: Binary one-hot indicator for railway freight transit.
-- `mode_sea`: Binary one-hot indicator for ocean cargo maritime shipping.
-- `mode_air`: Binary one-hot indicator for air cargo transport.
+GraphSense includes an automated test suite verifying graph acyclicity, degree bounds, split independence, temporal causality, and feature shapes:
 
-### Dynamic Features (6 columns in `x_dyn`)
-- `inventory_days`: Daily inventory buffer remaining in days of forward production cover.
-- `utilization`: Daily facility operating capacity utilization rate in $[0, 1]$.
-- `on_time_delivery`: Daily percentage of customer shipments delivered on schedule in $[0, 1]$.
-- `lead_time_ratio`: Daily observed lead time divided by nominal contracted lead time ($\ge 0.5$).
-- `spot_price_index`: Daily exponential moving average of raw material spot market pricing.
-- `news_risk_score`: Daily trailing 7-day rolling score combining news volume, negative sentiment, and source reliability.
+```bash
+# Run pytest verification suite
+pytest tests/ -v
+```
 
+---
+
+## Reproducing Everything
+
+Weeks 6 and 7b need [Ollama](https://ollama.com) running locally with `qwen2.5:3b` and `llama3.2:3b`. Nothing is sent to an outside service. Run in this order; times are from a 10-core laptop, often with other jobs running.
+
+| Command | Output | Time |
+|---|---|---:|
+| `bash scripts/make_data.sh` | `data/` | 1 min |
+| `python -m graphsense.run_baselines` | `results/baselines.*` | 1 min |
+| `python -m graphsense.run_week3` | Large datasets, `results/week3_*` | 30+ min |
+| `python -m graphsense.run_week4` | `results/week4_*` | 25+ min |
+| `python -m graphsense.run_week5_corrected` | `results/week5c_*`, evidence packs | 60 min |
+| `python -m graphsense.news_extraction` | `results/week6_news_*` | 5 min |
+| `python -m graphsense.memo` | `results/week6_memo*` | 90 min |
+| `python -m graphsense.run_week7` | `results/week7_stress*` | 8 min |
+| `python -m graphsense.closed_loop` | `results/week7_closed_loop*` | 5 min |
+| `python -m graphsense.paper_figures` | `results/figures/paper_*` | seconds |
+| `python -m graphsense.demo` | `results/demo.html` | seconds |
+
+---
+
+## License & Citation
+
+This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
+
+If you use GraphSense in your research, please cite:
+
+```bibtex
+@article{graphsense2026,
+  title={GraphSense: Multi-Echelon Supply Chain Disruption Management via Spatio-Temporal GNNs and LLMs},
+  author={Shiva Kumar, V Kaustubha},
+  journal={arXiv preprint},
+  year={2026}
+}
+```

@@ -1,0 +1,164 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "GraphSense Explanation Payload",
+  "description": "Explanation payload for high-risk supply chain disruption predictions. Contains NO simulator ground truth.",
+  "type": "object",
+  "required": [
+    "node_id",
+    "node_name",
+    "tier",
+    "day",
+    "predicted_prob",
+    "top_edges",
+    "top_features",
+    "upstream_chain"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "node_id": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "node_name": {
+      "type": "string"
+    },
+    "tier": {
+      "type": "string",
+      "enum": [
+        "Raw Material",
+        "Component Supplier",
+        "Manufacturer",
+        "Distribution Center",
+        "Retailer"
+      ]
+    },
+    "day": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "predicted_prob": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "top_edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "src_node_id",
+          "src_name",
+          "dst_node_id",
+          "dst_name",
+          "edge_id",
+          "importance",
+          "edge_features"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "src_node_id": {
+            "type": "integer"
+          },
+          "src_name": {
+            "type": "string"
+          },
+          "dst_node_id": {
+            "type": "integer"
+          },
+          "dst_name": {
+            "type": "string"
+          },
+          "edge_id": {
+            "type": "integer"
+          },
+          "importance": {
+            "type": "number"
+          },
+          "edge_features": {
+            "type": "object",
+            "required": [
+              "distance_norm",
+              "lead_time_norm",
+              "dependency_weight",
+              "is_single_source",
+              "transport_mode"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "distance_norm": {
+                "type": "number"
+              },
+              "lead_time_norm": {
+                "type": "number"
+              },
+              "dependency_weight": {
+                "type": "number"
+              },
+              "is_single_source": {
+                "type": "integer",
+                "enum": [
+                  0,
+                  1
+                ]
+              },
+              "transport_mode": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "top_features": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "value",
+          "contribution"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "value": {
+            "type": "number"
+          },
+          "contribution": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "upstream_chain": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "node_id",
+          "node_name",
+          "tier",
+          "hops"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "node_id": {
+            "type": "integer"
+          },
+          "node_name": {
+            "type": "string"
+          },
+          "tier": {
+            "type": "string"
+          },
+          "hops": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    }
+  }
+}

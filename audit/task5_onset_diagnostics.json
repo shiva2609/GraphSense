@@ -1,0 +1,49 @@
+{
+  "ramp_points": {
+    "-10": 0.9752861006289314,
+    "-9": 0.9763594339622644,
+    "-8": 0.977299056603774,
+    "-7": 0.9782974213836482,
+    "-6": 0.9793686792452839,
+    "-5": 0.9801977358490578,
+    "-4": 0.9806867924528317,
+    "-3": 0.9810115094339642,
+    "-2": 0.9814389937106945,
+    "-1": 0.9820896855345937,
+    "0": 0.9743913207547196,
+    "1": 0.9369535220125808
+  },
+  "single_feature_aucs_healthy": {
+    "inventory_days": {
+      "auc_raw": 0.42529500875422577,
+      "auc_symmetric": 0.5747049912457742
+    },
+    "utilization": {
+      "auc_raw": 0.5220742563961327,
+      "auc_symmetric": 0.5220742563961327
+    },
+    "on_time_delivery": {
+      "auc_raw": 0.47694199408499005,
+      "auc_symmetric": 0.52305800591501
+    },
+    "lead_time_ratio": {
+      "auc_raw": 0.5563729433757454,
+      "auc_symmetric": 0.5563729433757454
+    },
+    "spot_price_index": {
+      "auc_raw": 0.5606109023591164,
+      "auc_symmetric": 0.5606109023591164
+    },
+    "news_risk_score": {
+      "auc_raw": 0.5537658683245037,
+      "auc_symmetric": 0.5537658683245037
+    }
+  },
+  "onset_attribution": {
+    "total_onsets": 1612,
+    "directly_shocked_count": 1057,
+    "directly_shocked_share": 0.6557071960297767,
+    "upstream_reached_count": 555,
+    "upstream_reached_share": 0.3442928039702233
+  }
+}

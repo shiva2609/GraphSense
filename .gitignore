@@ -24,10 +24,27 @@ htmlcov/
 
 # Data and simulation outputs
 data/
+data_large_v1/
+data_large_v2/
+data_stress/
 *.npz
 
-# Result artifacts (generated plots, model runs, reports)
+# Result artifacts (keep baseline benchmarks and figures tracked)
 results/*
 !results/.gitkeep
 !results/figures/.gitkeep
+!results/baselines.csv
+!results/baselines.md
+!results/baselines_per_seed.csv
+!results/figures/
+!results/figures/*.png
+!results/week*.csv
+!results/week*.md
+!results/week*.json
+!results/week*.jsonl
+!results/demo.html
+!results/payloads/
 
+# Local LLM response cache (rebuildable)
+results/llm_cache/
+results/week5c_work/

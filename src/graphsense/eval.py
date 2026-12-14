@@ -102,20 +102,20 @@ def get_onset_eval_mask(
     target_name: str,
     disrupted_now: np.ndarray,
 ) -> np.ndarray:
-    """Return boolean evaluation mask.
+    """Return boolean mask for evaluation.
 
-    For 'y_onset_next_7d', evaluation is strictly restricted to currently-not-disrupted
-    node-days (disrupted_now == 0). For all other targets, all samples are evaluated.
+    For y_onset_next_7d: exclude currently-disrupted node-days (onset is only
+    meaningful for healthy nodes that could become disrupted).
+    For y_disrupt_next_7d: include all samples.
 
     Args:
-        target_name: Name of the prediction target.
-        disrupted_now: Ground-truth binary status of whether node is disrupted today.
+        target_name: Either 'y_onset_next_7d' or 'y_disrupt_next_7d'.
+        disrupted_now: Binary array [N*T] of current disruption status.
 
     Returns:
-        Boolean 1D array indicating which samples are included in evaluation.
+        Boolean mask of shape [N*T].
     """
-    if "onset" in target_name.lower():
-        # Disrupted nodes cannot undergo onset; evaluate only on currently healthy nodes
+    if target_name == "y_onset_next_7d":
         return (disrupted_now == 0)
     return np.ones(len(disrupted_now), dtype=bool)
 
