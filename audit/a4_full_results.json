@@ -1,0 +1,38 @@
+{
+  "total_events": 30,
+  "check1_first_affected_day": {
+    "passed": 30,
+    "pass_rate": 1.0,
+    "failures": []
+  },
+  "check2_downstream_arrival_delay": {
+    "passed": 30,
+    "pass_rate": 1.0,
+    "failures": []
+  },
+  "check3_inventory_buffer_effect": {
+    "passed": 26,
+    "pass_rate": 0.8666666666666667,
+    "failures": [
+      "Event 2: high buf fill=0.298 vs low buf fill=0.379",
+      "Event 22: high buf fill=0.617 vs low buf fill=0.700",
+      "Event 27: high buf fill=0.297 vs low buf fill=0.434",
+      "Event 29: high buf fill=0.423 vs low buf fill=0.638"
+    ]
+  },
+  "check4_post_event_decay": {
+    "passed": 30,
+    "pass_rate": 1.0,
+    "failures": []
+  },
+  "check5_event_type_vs_nodes_hit": {
+    "passed": 30,
+    "pass_rate": 1.0,
+    "failures": []
+  },
+  "check6_edge_attribution_reconciliation": {
+    "passed": 30,
+    "pass_rate": 1.0,
+    "failures": []
+  }
+}
