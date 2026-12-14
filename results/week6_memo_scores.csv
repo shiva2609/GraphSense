@@ -1,0 +1,379 @@
+pack_id,method,model,clean,has_format,has_citation,has_cause,has_facility,has_number,cause,seconds,hit
+s42_n43_d962,template,-,True,False,False,False,False,False,RM_012,0.0,
+s42_n135_d963,template,-,True,False,False,False,False,False,DC_004,0.0,
+s42_n131_d970,template,-,True,False,False,False,False,False,DC_002,0.0,False
+s42_n46_d1039,template,-,True,False,False,False,False,False,RM_022,0.0,
+s42_n112_d1077,template,-,True,False,False,False,False,False,MF_003,0.0,True
+s42_n106_d1036,template,-,True,False,False,False,False,False,CS_007,0.0,
+s42_n111_d1041,template,-,True,False,False,False,False,False,MF_002,0.0,
+s42_n117_d1026,template,-,True,False,False,False,False,False,DC_011,0.0,True
+s42_n120_d920,template,-,True,False,False,False,False,False,DC_013,0.0,
+s42_n118_d966,template,-,True,False,False,False,False,False,DC_003,0.0,
+s42_n81_d1017,template,-,True,False,False,False,False,False,CS_022,0.0,
+s42_n93_d898,template,-,True,False,False,False,False,False,CS_010,0.0,
+s43_n55_d1037,template,-,True,False,False,False,False,False,RM_024,0.0,
+s43_n51_d898,template,-,True,False,False,False,False,False,RM_007,0.0,
+s43_n76_d995,template,-,True,False,False,False,False,False,RM_018,0.0,
+s43_n58_d993,template,-,True,False,False,False,False,False,own operations,0.0,
+s43_n106_d939,template,-,True,False,False,False,False,False,MF_014,0.0,
+s43_n87_d961,template,-,True,False,False,False,False,False,CS_023,0.0,
+s43_n117_d915,template,-,True,False,False,False,False,False,DC_007,0.0,
+s43_n113_d1070,template,-,True,False,False,False,False,False,MF_011,0.0,
+s43_n61_d1042,template,-,True,False,False,False,False,False,own operations,0.0,
+s43_n97_d978,template,-,True,False,False,False,False,False,CS_044,0.0,
+s43_n107_d983,template,-,True,False,False,False,False,False,MF_019,0.0,
+s43_n80_d1002,template,-,True,False,False,False,False,False,CS_015,0.0,
+s44_n71_d993,template,-,True,False,False,False,False,False,RM_006,0.0,
+s44_n74_d979,template,-,True,False,False,False,False,False,RM_024,0.0,
+s44_n106_d1023,template,-,True,False,False,False,False,False,MF_002,0.0,
+s44_n104_d1072,template,-,True,False,False,False,False,False,MF_007,0.0,True
+s44_n132_d1058,template,-,True,False,False,False,False,False,DC_002,0.0,
+s44_n43_d917,template,-,True,False,False,False,False,False,RM_029,0.0,
+s44_n98_d984,template,-,True,False,False,False,False,False,CS_012,0.0,True
+s44_n93_d916,template,-,True,False,False,False,False,False,CS_003,0.0,
+s44_n131_d1038,template,-,True,False,False,False,False,False,DC_007,0.0,
+s44_n121_d976,template,-,True,False,False,False,False,False,DC_001,0.0,True
+s44_n136_d957,template,-,True,False,False,False,False,False,DC_010,0.0,True
+s44_n138_d890,template,-,True,False,False,False,False,False,DC_001,0.0,
+s45_n107_d937,template,-,True,False,False,False,False,False,MF_018,0.0,
+s45_n122_d1042,template,-,True,False,False,False,False,False,DC_011,0.0,False
+s45_n38_d904,template,-,True,False,False,False,False,False,RM_006,0.0,
+s45_n91_d1001,template,-,True,False,False,False,False,False,CS_038,0.0,
+s45_n84_d901,template,-,True,False,False,False,False,False,CS_043,0.0,
+s45_n62_d949,template,-,True,False,False,False,False,False,own operations,0.0,
+s45_n52_d1087,template,-,True,False,False,False,False,False,RM_004,0.0,
+s45_n110_d1014,template,-,True,False,False,False,False,False,MF_010,0.0,True
+s45_n123_d909,template,-,True,False,False,False,False,False,DC_010,0.0,
+s45_n49_d889,template,-,True,False,False,False,False,False,RM_009,0.0,
+s45_n120_d992,template,-,True,False,False,False,False,False,DC_011,0.0,
+s45_n43_d892,template,-,True,False,False,False,False,False,RM_021,0.0,
+s46_n111_d930,template,-,True,False,False,False,False,False,MF_006,0.0,
+s46_n97_d1031,template,-,True,False,False,False,False,False,CS_024,0.0,
+s46_n119_d989,template,-,True,False,False,False,False,False,MF_015,0.0,False
+s46_n136_d1087,template,-,True,False,False,False,False,False,DC_015,0.0,True
+s46_n135_d1045,template,-,True,False,False,False,False,False,MF_005,0.0,
+s46_n83_d1005,template,-,True,False,False,False,False,False,CS_016,0.0,
+s42_n43_d962,grounded,qwen2.5:3b,False,False,False,True,False,False,RM_012,17.427,
+s42_n43_d962,repaired,qwen2.5:3b,False,False,False,True,False,False,RM_012,29.613999999999997,
+s42_n43_d962,no_evidence,qwen2.5:3b,False,False,True,True,False,False,CS_014,9.962,
+s42_n135_d963,grounded,qwen2.5:3b,True,False,False,False,False,False,DC_004,12.505,
+s42_n135_d963,repaired,qwen2.5:3b,True,False,False,False,False,False,DC_004,12.505,
+s42_n135_d963,no_evidence,qwen2.5:3b,False,False,True,True,False,False,RT_021,13.954,
+s42_n131_d970,grounded,qwen2.5:3b,False,False,False,True,False,False,MF_005,14.008,False
+s42_n131_d970,repaired,qwen2.5:3b,False,False,False,True,False,False,MF_005,26.466,False
+s42_n131_d970,no_evidence,qwen2.5:3b,False,False,True,True,False,False,RT_017,12.499,False
+s42_n46_d1039,grounded,qwen2.5:3b,False,False,False,True,False,False,RM_022,14.595,
+s42_n46_d1039,repaired,qwen2.5:3b,False,False,False,True,False,False,RM_022,28.287,
+s42_n46_d1039,no_evidence,qwen2.5:3b,False,False,True,True,False,False,CS_017,11.762,
+s42_n112_d1077,grounded,qwen2.5:3b,False,False,False,True,False,False,MF_003,14.446,True
+s42_n112_d1077,repaired,qwen2.5:3b,False,False,False,True,False,False,MF_003,28.842,True
+s42_n112_d1077,no_evidence,qwen2.5:3b,False,False,True,True,False,False,DC_013,13.247,False
+s42_n106_d1036,grounded,qwen2.5:3b,True,False,False,False,False,False,CS_007,12.549,
+s42_n106_d1036,repaired,qwen2.5:3b,True,False,False,False,False,False,CS_007,12.549,
+s42_n106_d1036,no_evidence,qwen2.5:3b,False,False,True,True,False,False,DC_007,13.672,
+s42_n111_d1041,grounded,qwen2.5:3b,True,False,False,False,False,False,MF_002,12.16,
+s42_n111_d1041,repaired,qwen2.5:3b,True,False,False,False,False,False,MF_002,12.16,
+s42_n111_d1041,no_evidence,qwen2.5:3b,False,False,True,True,False,False,DC_012,13.71,
+s42_n117_d1026,grounded,qwen2.5:3b,True,False,False,False,False,False,MF_011,15.146,False
+s42_n117_d1026,repaired,qwen2.5:3b,True,False,False,False,False,False,MF_011,15.146,False
+s42_n117_d1026,no_evidence,qwen2.5:3b,False,False,True,True,False,False,RT_003,15.625,False
+s42_n120_d920,grounded,qwen2.5:3b,False,False,False,True,False,False,DC_013,14.7,
+s42_n120_d920,repaired,qwen2.5:3b,False,False,False,True,False,False,DC_013,28.32,
+s42_n120_d920,no_evidence,qwen2.5:3b,False,False,True,True,False,False,RT_006,14.57,
+s42_n118_d966,grounded,qwen2.5:3b,False,False,False,True,False,False,MF_015,13.686,
+s42_n118_d966,repaired,qwen2.5:3b,False,False,False,True,False,False,MF_015,26.216,
+s42_n118_d966,no_evidence,qwen2.5:3b,False,False,True,True,False,False,RT_004,14.3,
+s42_n81_d1017,grounded,qwen2.5:3b,True,False,False,False,False,False,RM_008,13.416,
+s42_n81_d1017,repaired,qwen2.5:3b,True,False,False,False,False,False,RM_008,13.416,
+s42_n81_d1017,no_evidence,qwen2.5:3b,False,False,True,True,False,False,Supplier XYZ,12.277,
+s42_n93_d898,grounded,qwen2.5:3b,False,False,False,True,False,False,RM_017,12.77,
+s42_n93_d898,repaired,qwen2.5:3b,False,False,False,True,False,False,RM_017,24.502,
+s42_n93_d898,no_evidence,qwen2.5:3b,False,False,True,True,False,False,MF_014,14.877,
+s43_n55_d1037,grounded,qwen2.5:3b,True,False,False,False,False,False,RM_024,12.438,
+s43_n55_d1037,repaired,qwen2.5:3b,True,False,False,False,False,False,RM_024,12.438,
+s43_n55_d1037,no_evidence,qwen2.5:3b,False,False,True,True,False,False,CS_026,12.356,
+s43_n51_d898,grounded,qwen2.5:3b,False,False,False,True,False,False,RM_007,10.41,
+s43_n51_d898,repaired,qwen2.5:3b,False,False,False,True,False,False,RM_007,19.825,
+s43_n51_d898,no_evidence,qwen2.5:3b,False,False,True,True,False,False,CS_022,11.801,
+s43_n76_d995,grounded,qwen2.5:3b,True,False,False,False,False,False,RM_018,12.742,
+s43_n76_d995,repaired,qwen2.5:3b,True,False,False,False,False,False,RM_018,12.742,
+s43_n76_d995,no_evidence,qwen2.5:3b,False,False,True,True,False,False,CS_047,13.665,
+s43_n58_d993,grounded,qwen2.5:3b,True,False,False,False,False,False,own operations,12.106,
+s43_n58_d993,repaired,qwen2.5:3b,True,False,False,False,False,False,own operations,12.106,
+s43_n58_d993,no_evidence,qwen2.5:3b,False,False,True,True,False,False,CS_029,10.517,
+s43_n106_d939,grounded,qwen2.5:3b,False,False,False,True,False,False,MF_014,12.32,
+s43_n106_d939,repaired,qwen2.5:3b,False,False,False,True,False,False,MF_014,23.695999999999998,
+s43_n106_d939,no_evidence,qwen2.5:3b,False,False,True,True,False,False,DC_007,13.132,
+s43_n87_d961,grounded,qwen2.5:3b,True,False,False,False,False,False,RM_017,12.333,
+s43_n87_d961,repaired,qwen2.5:3b,True,False,False,False,False,False,RM_017,12.333,
+s43_n87_d961,no_evidence,qwen2.5:3b,False,False,True,True,False,False,MF_008,12.949,
+s43_n117_d915,grounded,qwen2.5:3b,False,False,False,True,False,False,MF_014,15.259,
+s43_n117_d915,repaired,qwen2.5:3b,False,False,False,True,False,False,MF_014,30.153,
+s43_n117_d915,no_evidence,qwen2.5:3b,False,False,True,True,False,False,RT_003,16.466,
+s43_n113_d1070,grounded,qwen2.5:3b,True,False,False,False,False,False,MF_011,12.693,
+s43_n113_d1070,repaired,qwen2.5:3b,True,False,False,False,False,False,MF_011,12.693,
+s43_n113_d1070,no_evidence,qwen2.5:3b,False,False,True,True,False,False,DC_014,12.673,
+s43_n61_d1042,grounded,qwen2.5:3b,True,False,False,False,False,False,own operations,10.727,
+s43_n61_d1042,repaired,qwen2.5:3b,True,False,False,False,False,False,own operations,10.727,
+s43_n61_d1042,no_evidence,qwen2.5:3b,False,False,True,True,False,False,CS_032,13.896,
+s43_n97_d978,grounded,qwen2.5:3b,False,False,False,True,False,False,RM_003,12.843,
+s43_n97_d978,repaired,qwen2.5:3b,False,False,False,True,False,False,RM_003,23.798000000000002,
+s43_n97_d978,no_evidence,qwen2.5:3b,False,False,True,True,False,False,Supplier XYZ,14.7,
+s43_n107_d983,grounded,qwen2.5:3b,False,False,False,True,False,False,MF_019,11.301,
+s43_n107_d983,repaired,qwen2.5:3b,False,False,False,True,False,False,MF_019,21.098,
+s43_n107_d983,no_evidence,qwen2.5:3b,False,False,True,True,False,False,DC_008,8.93,
+s43_n80_d1002,grounded,qwen2.5:3b,False,False,False,True,False,False,RM_027,11.248,
+s43_n80_d1002,repaired,qwen2.5:3b,False,False,False,True,False,False,RM_027,21.069,
+s43_n80_d1002,no_evidence,qwen2.5:3b,False,False,True,True,False,False,MF_001,8.382,
+s44_n71_d993,grounded,qwen2.5:3b,False,False,False,True,False,False,RM_006,10.087,
+s44_n71_d993,repaired,qwen2.5:3b,False,False,False,True,False,False,RM_006,19.774,
+s44_n71_d993,no_evidence,qwen2.5:3b,False,False,True,True,False,False,CS_042,10.033,
+s44_n74_d979,grounded,qwen2.5:3b,False,False,False,True,False,False,RM_024,11.549,
+s44_n74_d979,repaired,qwen2.5:3b,False,False,False,True,False,False,RM_024,22.331,
+s44_n74_d979,no_evidence,qwen2.5:3b,False,False,True,True,False,False,CS_045,8.178,
+s44_n106_d1023,grounded,qwen2.5:3b,False,False,False,True,False,False,MF_002,11.575,
+s44_n106_d1023,repaired,qwen2.5:3b,False,False,False,True,False,False,MF_002,21.723999999999997,
+s44_n106_d1023,no_evidence,qwen2.5:3b,False,False,True,True,False,False,DC_007,9.418,
+s44_n104_d1072,grounded,qwen2.5:3b,False,False,False,True,False,False,MF_007,12.176,True
+s44_n104_d1072,repaired,qwen2.5:3b,False,False,False,True,False,False,MF_007,22.899,True
+s44_n104_d1072,no_evidence,qwen2.5:3b,False,False,True,True,False,False,DC_005,9.513,False
+s44_n132_d1058,grounded,qwen2.5:3b,False,False,False,True,False,False,MF_019,12.975,
+s44_n132_d1058,repaired,qwen2.5:3b,False,False,False,True,False,False,MF_019,22.282,
+s44_n132_d1058,no_evidence,qwen2.5:3b,False,False,True,True,False,False,RT_018,10.811,
+s44_n43_d917,grounded,qwen2.5:3b,True,False,False,False,False,False,RM_030,11.419,
+s44_n43_d917,repaired,qwen2.5:3b,True,False,False,False,False,False,RM_030,11.419,
+s44_n43_d917,no_evidence,qwen2.5:3b,False,False,True,True,False,False,CS_014,8.465,
+s44_n98_d984,grounded,qwen2.5:3b,True,False,False,False,False,False,CS_046,12.527,True
+s44_n98_d984,repaired,qwen2.5:3b,True,False,False,False,False,False,CS_046,12.527,True
+s44_n98_d984,no_evidence,qwen2.5:3b,False,False,True,True,False,False,MF_019,10.306,False
+s44_n93_d916,grounded,qwen2.5:3b,True,False,False,False,False,False,RM_021,12.392,
+s44_n93_d916,repaired,qwen2.5:3b,True,False,False,False,False,False,RM_021,12.392,
+s44_n93_d916,no_evidence,qwen2.5:3b,False,False,True,True,False,False,MF_014,10.54,
+s44_n131_d1038,grounded,qwen2.5:3b,True,False,False,False,False,False,MF_002,10.747,
+s44_n131_d1038,repaired,qwen2.5:3b,True,False,False,False,False,False,MF_002,10.747,
+s44_n131_d1038,no_evidence,qwen2.5:3b,False,False,True,True,False,False,RT_017,9.763,
+s44_n121_d976,grounded,qwen2.5:3b,False,False,False,True,False,False,MF_006,14.578,False
+s44_n121_d976,repaired,qwen2.5:3b,False,False,False,True,False,False,MF_006,28.067999999999998,False
+s44_n121_d976,no_evidence,qwen2.5:3b,False,False,True,True,False,False,RT_007,9.214,False
+s44_n136_d957,grounded,qwen2.5:3b,False,False,False,True,False,False,DC_010,10.364,True
+s44_n136_d957,repaired,qwen2.5:3b,False,False,False,True,False,False,DC_010,19.607,True
+s44_n136_d957,no_evidence,qwen2.5:3b,False,False,True,True,False,False,RT_022,10.835,False
+s44_n138_d890,grounded,qwen2.5:3b,False,False,False,True,False,False,MF_006,11.62,
+s44_n138_d890,repaired,qwen2.5:3b,False,False,False,True,False,False,MF_006,21.649,
+s44_n138_d890,no_evidence,qwen2.5:3b,False,False,True,True,False,False,RT_024,11.28,
+s45_n107_d937,grounded,qwen2.5:3b,True,False,False,False,False,False,MF_018,11.254,
+s45_n107_d937,repaired,qwen2.5:3b,True,False,False,False,False,False,MF_018,11.254,
+s45_n107_d937,no_evidence,qwen2.5:3b,False,False,True,True,False,False,DC_008,10.509,
+s45_n122_d1042,grounded,qwen2.5:3b,False,False,False,True,False,False,MF_016,12.892,False
+s45_n122_d1042,repaired,qwen2.5:3b,False,False,False,True,False,False,MF_016,23.697,False
+s45_n122_d1042,no_evidence,qwen2.5:3b,False,False,True,True,False,False,RT_008,9.813,False
+s45_n38_d904,grounded,qwen2.5:3b,False,False,False,True,False,False,RM_006,10.437,
+s45_n38_d904,repaired,qwen2.5:3b,False,False,False,True,False,False,RM_006,20.88,
+s45_n38_d904,no_evidence,qwen2.5:3b,False,False,True,True,False,False,CS_009,13.117,
+s45_n91_d1001,grounded,qwen2.5:3b,True,False,False,False,False,False,RM_013,12.454,
+s45_n91_d1001,repaired,qwen2.5:3b,True,False,False,False,False,False,RM_013,12.454,
+s45_n91_d1001,no_evidence,qwen2.5:3b,False,False,True,True,False,False,MF_012,9.778,
+s45_n84_d901,grounded,qwen2.5:3b,False,False,False,True,False,False,RM_015,10.748,
+s45_n84_d901,repaired,qwen2.5:3b,False,False,False,True,False,False,RM_015,19.474,
+s45_n84_d901,no_evidence,qwen2.5:3b,False,False,True,True,False,False,MF_005,10.049,
+s45_n62_d949,grounded,qwen2.5:3b,True,False,False,False,False,False,own operations,10.81,
+s45_n62_d949,repaired,qwen2.5:3b,True,False,False,False,False,False,own operations,10.81,
+s45_n62_d949,no_evidence,qwen2.5:3b,False,False,True,True,False,False,CS_033,8.635,
+s45_n52_d1087,grounded,qwen2.5:3b,False,False,False,True,False,False,RM_004,10.539,
+s45_n52_d1087,repaired,qwen2.5:3b,False,False,False,True,False,False,RM_004,20.054000000000002,
+s45_n52_d1087,no_evidence,qwen2.5:3b,False,False,True,True,False,False,CS_023,8.201,
+s45_n110_d1014,grounded,qwen2.5:3b,True,False,False,False,False,False,MF_010,11.414,True
+s45_n110_d1014,repaired,qwen2.5:3b,True,False,False,False,False,False,MF_010,11.414,True
+s45_n110_d1014,no_evidence,qwen2.5:3b,False,False,True,True,False,False,DC_011,8.952,False
+s45_n123_d909,grounded,qwen2.5:3b,False,False,False,True,False,False,MF_018,10.393,
+s45_n123_d909,repaired,qwen2.5:3b,True,False,False,False,False,False,MF_018,18.653,
+s45_n123_d909,no_evidence,qwen2.5:3b,False,False,True,True,False,False,RT_009,11.943,
+s45_n49_d889,grounded,qwen2.5:3b,False,False,False,True,False,False,RM_009,9.578,
+s45_n49_d889,repaired,qwen2.5:3b,False,False,False,True,False,False,RM_009,17.826999999999998,
+s45_n49_d889,no_evidence,qwen2.5:3b,False,False,True,True,False,False,CS_020,8.191,
+s45_n120_d992,grounded,qwen2.5:3b,True,False,False,False,False,False,MF_008,11.501,
+s45_n120_d992,repaired,qwen2.5:3b,True,False,False,False,False,False,MF_008,11.501,
+s45_n120_d992,no_evidence,qwen2.5:3b,False,False,True,True,False,False,RT_006,10.909,
+s45_n43_d892,grounded,qwen2.5:3b,False,False,False,True,False,False,RM_021,10.739,
+s45_n43_d892,repaired,qwen2.5:3b,False,False,False,True,False,False,RM_021,20.693,
+s45_n43_d892,no_evidence,qwen2.5:3b,False,False,True,True,False,False,CS_014,8.192,
+s46_n111_d930,grounded,qwen2.5:3b,True,False,False,False,False,False,MF_006,10.844,
+s46_n111_d930,repaired,qwen2.5:3b,True,False,False,False,False,False,MF_006,10.844,
+s46_n111_d930,no_evidence,qwen2.5:3b,False,False,True,True,False,False,DC_012,8.793,
+s46_n97_d1031,grounded,qwen2.5:3b,False,False,False,True,False,False,RM_020,11.308,
+s46_n97_d1031,repaired,qwen2.5:3b,False,False,False,True,False,False,RM_020,21.236,
+s46_n97_d1031,no_evidence,qwen2.5:3b,False,False,True,True,False,False,MF_018,13.382,
+s46_n119_d989,grounded,qwen2.5:3b,False,False,False,True,False,False,MF_015,10.779,False
+s46_n119_d989,repaired,qwen2.5:3b,False,False,False,True,False,False,MF_015,19.604,False
+s46_n119_d989,no_evidence,qwen2.5:3b,False,False,True,True,False,False,RT_005,9.976,False
+s46_n136_d1087,grounded,qwen2.5:3b,False,False,False,True,False,False,DC_011,11.136,True
+s46_n136_d1087,repaired,qwen2.5:3b,False,False,False,True,False,False,DC_011,20.68,True
+s46_n136_d1087,no_evidence,qwen2.5:3b,False,False,True,True,False,False,RT_022,16.752,False
+s46_n135_d1045,grounded,qwen2.5:3b,False,False,False,True,False,True,MF_005,13.541,
+s46_n135_d1045,repaired,qwen2.5:3b,False,False,False,True,False,True,MF_005,25.058,
+s46_n135_d1045,no_evidence,qwen2.5:3b,False,False,True,True,False,False,RT_021,11.571,
+s46_n83_d1005,grounded,qwen2.5:3b,False,False,False,True,False,False,RM_019,13.009,
+s46_n83_d1005,repaired,qwen2.5:3b,True,False,False,False,False,False,RM_019,23.932000000000002,
+s46_n83_d1005,no_evidence,qwen2.5:3b,False,False,True,True,False,False,MF_004,10.572,
+s42_n43_d962,grounded,llama3.2:3b,True,False,False,False,False,False,RM_012,10.219,
+s42_n43_d962,repaired,llama3.2:3b,True,False,False,False,False,False,RM_012,10.219,
+s42_n43_d962,no_evidence,llama3.2:3b,False,False,True,True,False,False,CS_014,9.89,
+s42_n135_d963,grounded,llama3.2:3b,False,False,False,True,False,False,DC_004,16.242,
+s42_n135_d963,repaired,llama3.2:3b,False,False,False,True,False,False,DC_004,32.493,
+s42_n135_d963,no_evidence,llama3.2:3b,False,False,True,True,False,False,Supplier X (Contract Manufacturer),11.451,
+s42_n131_d970,grounded,llama3.2:3b,True,False,False,False,False,False,DC_002,11.554,False
+s42_n131_d970,repaired,llama3.2:3b,True,False,False,False,False,False,DC_002,11.554,False
+s42_n131_d970,no_evidence,llama3.2:3b,False,False,True,True,False,False,RT_017,7.968,False
+s42_n46_d1039,grounded,llama3.2:3b,False,False,False,True,False,False,RM_022,9.291,
+s42_n46_d1039,repaired,llama3.2:3b,False,False,False,True,False,False,RM_022,19.916,
+s42_n46_d1039,no_evidence,llama3.2:3b,False,False,True,True,False,False,CS_017,9.466,
+s42_n112_d1077,grounded,llama3.2:3b,True,False,False,False,False,False,CS_049,8.665,False
+s42_n112_d1077,repaired,llama3.2:3b,True,False,False,False,False,False,CS_049,8.665,False
+s42_n112_d1077,no_evidence,llama3.2:3b,False,False,True,True,False,False,Supplier X (Contracted Logistics Provider),11.464,False
+s42_n106_d1036,grounded,llama3.2:3b,False,False,False,True,False,False,CS_007,9.303,
+s42_n106_d1036,repaired,llama3.2:3b,True,False,False,False,False,False,CS_007,20.314,
+s42_n106_d1036,no_evidence,llama3.2:3b,False,False,True,True,False,False,Supplier X (Contracted Logistics Provider),12.124,
+s42_n111_d1041,grounded,llama3.2:3b,False,False,False,True,False,False,CS_008,10.273,
+s42_n111_d1041,repaired,llama3.2:3b,True,False,False,False,False,False,MF_002,19.889,
+s42_n111_d1041,no_evidence,llama3.2:3b,False,False,True,True,False,False,Supplier X (Contracted for Packaging Materials),15.633,
+s42_n117_d1026,grounded,llama3.2:3b,True,False,False,False,False,False,DC_011,11.098,True
+s42_n117_d1026,repaired,llama3.2:3b,True,False,False,False,False,False,DC_011,11.098,True
+s42_n117_d1026,no_evidence,llama3.2:3b,False,False,True,True,False,False,Supplier X (Contract Manufacturer),9.102,False
+s42_n120_d920,grounded,llama3.2:3b,True,False,False,False,False,False,DC_013,6.815,
+s42_n120_d920,repaired,llama3.2:3b,True,False,False,False,False,False,DC_013,6.815,
+s42_n120_d920,no_evidence,llama3.2:3b,False,False,True,True,False,False,Supplier XYZ Inc.,6.076,
+s42_n118_d966,grounded,llama3.2:3b,True,False,False,False,False,False,DC_003,11.962,
+s42_n118_d966,repaired,llama3.2:3b,True,False,False,False,False,False,DC_003,11.962,
+s42_n118_d966,no_evidence,llama3.2:3b,False,False,True,True,False,False,RT_004,5.195,
+s42_n81_d1017,grounded,llama3.2:3b,True,False,False,False,False,False,CS_008,10.631,
+s42_n81_d1017,repaired,llama3.2:3b,True,False,False,False,False,False,CS_008,10.631,
+s42_n81_d1017,no_evidence,llama3.2:3b,False,False,True,True,False,False,MF_002,6.634,
+s42_n93_d898,grounded,llama3.2:3b,False,False,False,True,False,False,RM_017,10.134,
+s42_n93_d898,repaired,llama3.2:3b,False,False,False,True,False,False,RM_017,19.428,
+s42_n93_d898,no_evidence,llama3.2:3b,False,False,True,True,False,False,MF_014,5.901,
+s43_n55_d1037,grounded,llama3.2:3b,False,False,False,True,False,False,RM_024,6.709,
+s43_n55_d1037,repaired,llama3.2:3b,False,False,False,True,False,False,RM_024,12.927,
+s43_n55_d1037,no_evidence,llama3.2:3b,False,False,True,True,False,False,CS_026,8.357,
+s43_n51_d898,grounded,llama3.2:3b,False,False,False,True,False,False,RM_007,11.121,
+s43_n51_d898,repaired,llama3.2:3b,False,False,False,True,False,False,RM_007,21.353,
+s43_n51_d898,no_evidence,llama3.2:3b,False,False,True,True,False,False,CS_022,8.44,
+s43_n76_d995,grounded,llama3.2:3b,True,False,False,False,False,False,RM_018,6.403,
+s43_n76_d995,repaired,llama3.2:3b,True,False,False,False,False,False,RM_018,6.403,
+s43_n76_d995,no_evidence,llama3.2:3b,False,False,True,True,False,False,CS_047,12.028,
+s43_n58_d993,grounded,llama3.2:3b,True,False,False,False,False,False,own operations,7.092,
+s43_n58_d993,repaired,llama3.2:3b,True,False,False,False,False,False,own operations,7.092,
+s43_n58_d993,no_evidence,llama3.2:3b,False,False,True,True,False,False,CS_029,8.499,
+s43_n106_d939,grounded,llama3.2:3b,True,False,False,False,False,False,CS_006,11.635,
+s43_n106_d939,repaired,llama3.2:3b,True,False,False,False,False,False,CS_006,11.635,
+s43_n106_d939,no_evidence,llama3.2:3b,False,False,True,True,False,False,Supplier X (Contracted for Packaging Materials),11.919,
+s43_n87_d961,grounded,llama3.2:3b,True,False,False,False,False,False,CS_023,9.247,
+s43_n87_d961,repaired,llama3.2:3b,True,False,False,False,False,False,CS_023,9.247,
+s43_n87_d961,no_evidence,llama3.2:3b,False,False,True,True,False,False,MF_008,10.485,
+s43_n117_d915,grounded,llama3.2:3b,True,False,False,False,False,False,DC_007,10.511,
+s43_n117_d915,repaired,llama3.2:3b,True,False,False,False,False,False,DC_007,10.511,
+s43_n117_d915,no_evidence,llama3.2:3b,False,False,True,True,False,False,Supplier X (Contract Manufacturer),10.318,
+s43_n113_d1070,grounded,llama3.2:3b,True,False,False,False,False,False,CS_010,10.567,
+s43_n113_d1070,repaired,llama3.2:3b,True,False,False,False,False,False,CS_010,10.567,
+s43_n113_d1070,no_evidence,llama3.2:3b,False,False,True,True,False,False,Supplier X (Contracted Logistics Provider),6.584,
+s43_n61_d1042,grounded,llama3.2:3b,True,False,False,False,False,False,own operations,6.672,
+s43_n61_d1042,repaired,llama3.2:3b,True,False,False,False,False,False,own operations,6.672,
+s43_n61_d1042,no_evidence,llama3.2:3b,False,False,True,True,False,False,CS_032,9.355,
+s43_n97_d978,grounded,llama3.2:3b,True,False,False,False,False,False,CS_023,8.81,
+s43_n97_d978,repaired,llama3.2:3b,True,False,False,False,False,False,CS_023,8.81,
+s43_n97_d978,no_evidence,llama3.2:3b,False,False,True,True,False,False,Supplier XYZ,7.319,
+s43_n107_d983,grounded,llama3.2:3b,True,False,False,False,False,False,CS_009,10.029,
+s43_n107_d983,repaired,llama3.2:3b,True,False,False,False,False,False,CS_009,10.029,
+s43_n107_d983,no_evidence,llama3.2:3b,False,False,True,True,False,False,DC_008,6.308,
+s43_n80_d1002,grounded,llama3.2:3b,True,False,False,False,False,False,CS_015,11.867,
+s43_n80_d1002,repaired,llama3.2:3b,True,False,False,False,False,False,CS_015,11.867,
+s43_n80_d1002,no_evidence,llama3.2:3b,False,False,True,True,False,False,MF_001,9.903,
+s44_n71_d993,grounded,llama3.2:3b,True,False,False,False,False,False,RM_006,7.402,
+s44_n71_d993,repaired,llama3.2:3b,True,False,False,False,False,False,RM_006,7.402,
+s44_n71_d993,no_evidence,llama3.2:3b,False,False,True,True,False,False,CS_042,10.241,
+s44_n74_d979,grounded,llama3.2:3b,True,False,False,False,False,False,RM_024,10.158,
+s44_n74_d979,repaired,llama3.2:3b,True,False,False,False,False,False,RM_024,10.158,
+s44_n74_d979,no_evidence,llama3.2:3b,False,False,True,True,False,False,CS_045,13.128,
+s44_n106_d1023,grounded,llama3.2:3b,True,False,False,False,False,False,MF_002,8.555,
+s44_n106_d1023,repaired,llama3.2:3b,True,False,False,False,False,False,MF_002,8.555,
+s44_n106_d1023,no_evidence,llama3.2:3b,False,False,True,True,False,False,Supplier X (Contracted Logistics Provider),12.276,
+s44_n104_d1072,grounded,llama3.2:3b,True,False,False,False,False,False,CS_011,11.2,False
+s44_n104_d1072,repaired,llama3.2:3b,True,False,False,False,False,False,CS_011,11.2,False
+s44_n104_d1072,no_evidence,llama3.2:3b,False,False,True,True,False,False,DC_005,6.303,False
+s44_n132_d1058,grounded,llama3.2:3b,True,False,False,False,False,False,DC_002,14.708,
+s44_n132_d1058,repaired,llama3.2:3b,True,False,False,False,False,False,DC_002,14.708,
+s44_n132_d1058,no_evidence,llama3.2:3b,False,False,True,True,False,False,RT_018,5.762,
+s44_n43_d917,grounded,llama3.2:3b,True,False,False,False,False,False,RM_030,10.653,
+s44_n43_d917,repaired,llama3.2:3b,True,False,False,False,False,False,RM_030,10.653,
+s44_n43_d917,no_evidence,llama3.2:3b,False,False,True,True,False,False,CS_014,9.95,
+s44_n98_d984,grounded,llama3.2:3b,False,False,False,False,True,False,CS_012,16.127,True
+s44_n98_d984,repaired,llama3.2:3b,False,False,False,False,True,False,CS_012,28.561,True
+s44_n98_d984,no_evidence,llama3.2:3b,False,False,True,True,False,True,MF_019,8.633,False
+s44_n93_d916,grounded,llama3.2:3b,True,False,False,False,False,False,CS_003,12.613,
+s44_n93_d916,repaired,llama3.2:3b,True,False,False,False,False,False,CS_003,12.613,
+s44_n93_d916,no_evidence,llama3.2:3b,False,False,True,True,False,False,Supplier X (Component A),12.388,
+s44_n131_d1038,grounded,llama3.2:3b,True,False,False,False,False,False,DC_007,11.584,
+s44_n131_d1038,repaired,llama3.2:3b,True,False,False,False,False,False,DC_007,11.584,
+s44_n131_d1038,no_evidence,llama3.2:3b,False,False,True,True,False,False,Supplier X (Contract Manufacturer),9.159,
+s44_n121_d976,grounded,llama3.2:3b,True,False,False,False,False,False,DC_001,12.054,True
+s44_n121_d976,repaired,llama3.2:3b,True,False,False,False,False,False,DC_001,12.054,True
+s44_n121_d976,no_evidence,llama3.2:3b,False,False,True,True,False,False,RT_007,8.713,False
+s44_n136_d957,grounded,llama3.2:3b,True,False,False,False,False,False,DC_010,9.747,True
+s44_n136_d957,repaired,llama3.2:3b,True,False,False,False,False,False,DC_010,9.747,True
+s44_n136_d957,no_evidence,llama3.2:3b,False,False,True,True,False,False,Supplier X (Contract Manufacturer),10.509,False
+s44_n138_d890,grounded,llama3.2:3b,False,True,False,False,False,False,,20.04,
+s44_n138_d890,repaired,llama3.2:3b,True,False,False,False,False,False,DC_001,30.402,
+s44_n138_d890,no_evidence,llama3.2:3b,False,False,True,True,False,False,RT_024,4.751,
+s45_n107_d937,grounded,llama3.2:3b,True,False,False,False,False,False,CS_009,8.183,
+s45_n107_d937,repaired,llama3.2:3b,True,False,False,False,False,False,CS_009,8.183,
+s45_n107_d937,no_evidence,llama3.2:3b,False,False,True,True,False,True,DC_008,11.155,
+s45_n122_d1042,grounded,llama3.2:3b,True,False,False,False,False,False,DC_011,12.613,False
+s45_n122_d1042,repaired,llama3.2:3b,True,False,False,False,False,False,DC_011,12.613,False
+s45_n122_d1042,no_evidence,llama3.2:3b,False,False,True,True,False,False,RT_008,5.039,False
+s45_n38_d904,grounded,llama3.2:3b,False,False,False,True,False,False,RM_006,9.064,
+s45_n38_d904,repaired,llama3.2:3b,False,False,False,True,False,False,RM_006,18.317999999999998,
+s45_n38_d904,no_evidence,llama3.2:3b,False,False,True,True,False,False,CS_009,12.169,
+s45_n91_d1001,grounded,llama3.2:3b,True,False,False,False,False,False,CS_038,10.841,
+s45_n91_d1001,repaired,llama3.2:3b,True,False,False,False,False,False,CS_038,10.841,
+s45_n91_d1001,no_evidence,llama3.2:3b,False,False,True,True,False,False,Supplier XYZ Inc.,9.66,
+s45_n84_d901,grounded,llama3.2:3b,True,False,False,False,False,False,CS_043,9.458,
+s45_n84_d901,repaired,llama3.2:3b,True,False,False,False,False,False,CS_043,9.458,
+s45_n84_d901,no_evidence,llama3.2:3b,False,False,True,True,False,False,Supplier XYZ Inc.,9.448,
+s45_n62_d949,grounded,llama3.2:3b,True,False,False,False,False,False,own operations,6.399,
+s45_n62_d949,repaired,llama3.2:3b,True,False,False,False,False,False,own operations,6.399,
+s45_n62_d949,no_evidence,llama3.2:3b,False,False,True,True,False,False,CS_033,8.721,
+s45_n52_d1087,grounded,llama3.2:3b,False,False,False,True,False,False,RM_004,6.411,
+s45_n52_d1087,repaired,llama3.2:3b,True,False,False,False,False,False,RM_004,13.908,
+s45_n52_d1087,no_evidence,llama3.2:3b,False,False,True,True,False,False,CS_023,7.864,
+s45_n110_d1014,grounded,llama3.2:3b,True,False,False,False,False,False,CS_019,8.822,False
+s45_n110_d1014,repaired,llama3.2:3b,True,False,False,False,False,False,CS_019,8.822,False
+s45_n110_d1014,no_evidence,llama3.2:3b,False,False,True,True,False,False,Supplier X (Contracted Logistics Provider),6.643,False
+s45_n123_d909,grounded,llama3.2:3b,True,False,False,False,False,False,MF_018,10.797,
+s45_n123_d909,repaired,llama3.2:3b,True,False,False,False,False,False,MF_018,10.797,
+s45_n123_d909,no_evidence,llama3.2:3b,False,False,True,True,False,False,RT_009,5.127,
+s45_n49_d889,grounded,llama3.2:3b,False,False,False,True,False,False,RM_009,9.562,
+s45_n49_d889,repaired,llama3.2:3b,False,False,False,True,False,False,RM_009,18.594,
+s45_n49_d889,no_evidence,llama3.2:3b,False,False,True,True,False,False,CS_020,9.461,
+s45_n120_d992,grounded,llama3.2:3b,True,False,False,False,False,False,DC_011,10.303,
+s45_n120_d992,repaired,llama3.2:3b,True,False,False,False,False,False,DC_011,10.303,
+s45_n120_d992,no_evidence,llama3.2:3b,False,False,True,True,False,False,Supplier XYZ Inc.,6.077,
+s45_n43_d892,grounded,llama3.2:3b,True,False,False,False,False,False,RM_021,9.462,
+s45_n43_d892,repaired,llama3.2:3b,True,False,False,False,False,False,RM_021,9.462,
+s45_n43_d892,no_evidence,llama3.2:3b,False,False,True,True,False,False,CS_014,8.933,
+s46_n111_d930,grounded,llama3.2:3b,True,False,False,False,False,False,CS_049,11.147,
+s46_n111_d930,repaired,llama3.2:3b,True,False,False,False,False,False,CS_049,11.147,
+s46_n111_d930,no_evidence,llama3.2:3b,False,False,True,True,False,False,Supplier X (Contracted Logistics Provider),10.638,
+s46_n97_d1031,grounded,llama3.2:3b,True,False,False,False,False,False,CS_024,9.465,
+s46_n97_d1031,repaired,llama3.2:3b,True,False,False,False,False,False,CS_024,9.465,
+s46_n97_d1031,no_evidence,llama3.2:3b,False,False,True,True,False,False,MF_018,12.618,
+s46_n119_d989,grounded,llama3.2:3b,False,False,False,True,False,False,DC_006,7.945,False
+s46_n119_d989,repaired,llama3.2:3b,False,False,False,True,False,False,DC_006,14.225999999999999,False
+s46_n119_d989,no_evidence,llama3.2:3b,False,False,True,True,False,False,Supplier XYZ Inc.,5.459,False
+s46_n136_d1087,grounded,llama3.2:3b,True,False,False,False,False,False,DC_015,12.949,True
+s46_n136_d1087,repaired,llama3.2:3b,True,False,False,False,False,False,DC_015,12.949,True
+s46_n136_d1087,no_evidence,llama3.2:3b,False,False,True,True,False,False,RT_022,8.426,False
+s46_n135_d1045,grounded,llama3.2:3b,False,False,False,True,False,False,DC_014,10.422,
+s46_n135_d1045,repaired,llama3.2:3b,False,False,False,True,False,False,DC_014,20.286,
+s46_n135_d1045,no_evidence,llama3.2:3b,False,False,True,True,False,False,Supplier X (Contractor),9.366,
+s46_n83_d1005,grounded,llama3.2:3b,True,False,False,False,False,False,CS_016,10.914,
+s46_n83_d1005,repaired,llama3.2:3b,True,False,False,False,False,False,CS_016,10.914,
+s46_n83_d1005,no_evidence,llama3.2:3b,False,False,True,True,False,False,MF_004,9.941,
